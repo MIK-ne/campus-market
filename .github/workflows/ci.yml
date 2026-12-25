@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend-static:
     runs-on: ubuntu-latest
@@ -23,6 +27,28 @@ jobs:
         run: python -m compileall -q app
       - name: Validate warehouse task graph
         run: python ../scripts/check_dw_tasks.py
+      - name: Validate all JSON files
+        working-directory: .
+        run: python scripts/check_json.py
+
+  frontend-static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax check frontend JS
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            if ! node --check "$f"; then
+              echo "FAIL $f"
+              fail=1
+            fi
+          done < <(find campus-market-backend/frontend -type f -name '*.js')
+          if [ "$fail" -ne 0 ]; then exit 1; fi
+          echo "frontend js syntax ok"
 
   bigdata-static:
     runs-on: ubuntu-latest
@@ -40,3 +66,14 @@ jobs:
           while IFS= read -r f; do
             bash -n "$f"
           done < <(find bigdata -type f -name '*.sh' -print)
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Report plaintext credentials (warning only)
+        run: python scripts/scan_secrets.py
