@@ -1,0 +1,920 @@
+{
+ "generated_by": "bigdata/etl/dw_lineage_export.py",
+ "generated_at": "2026-12-24 12:02:53",
+ "layers": [
+  "ODS",
+  "DIM",
+  "DWD",
+  "DWS",
+  "ADS"
+ ],
+ "nodes": [
+  {
+   "table": "campus_ods.ods_catelog_full",
+   "layer": "ODS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ods.ods_comment_info_inc",
+   "layer": "ODS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_ods.ods_event_log",
+   "layer": "ODS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ods.ods_event_start_log",
+   "layer": "ODS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ods.ods_favor_info_inc",
+   "layer": "ODS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_ods.ods_goods_full",
+   "layer": "ODS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ods.ods_order_info_inc",
+   "layer": "ODS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_ods.ods_order_refund_info_inc",
+   "layer": "ODS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_ods.ods_user_inc",
+   "layer": "ODS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_dim.dim_campus",
+   "layer": "DIM",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dim.dim_category",
+   "layer": "DIM",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dim.dim_goods_full",
+   "layer": "DIM",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dim.dim_user_full",
+   "layer": "DIM",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dim.dim_user_zip",
+   "layer": "DIM",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_comment_detail_acc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_comment_detail_inc",
+   "layer": "DWD",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_dwd.dwd_goods_change_inc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_trade_goods_snapshot_inc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_trade_order_acc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_trade_order_inc",
+   "layer": "DWD",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_dwd.dwd_trade_refund_acc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_trade_refund_inc",
+   "layer": "DWD",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_dwd.dwd_traffic_device_log_inc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_traffic_page_detail_inc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_traffic_page_log_inc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_traffic_start_log_inc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_user_favorite_acc",
+   "layer": "DWD",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dwd.dwd_user_favorite_inc",
+   "layer": "DWD",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_dws.dws_trade_campus_order_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_trade_goods_campus_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_trade_goods_category_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_trade_goods_status_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_trade_refund_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_trade_refund_reason_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_trade_user_order_nd",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_trade_user_order_td",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_traffic_page_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_traffic_session_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_traffic_start_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_dws.dws_user_favorite_goods_1d",
+   "layer": "DWS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_campus_trade_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_dashboard_rules",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_dq_rule_daily",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_dq_rule_daily_export",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_dq_rule_result",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_funnel_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_goods_category_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_goods_comment_rank_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_goods_cycle_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_goods_favorite_conv_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_monthly_order",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_order_trend_7d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_refund_analysis_1d",
+   "layer": "ADS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_ads.ads_refund_reason_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_seller_rank_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_trade_campus_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_trade_overview_ext_1d",
+   "layer": "ADS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_ads.ads_traffic_channel_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_traffic_daily_30d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_traffic_device_top_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_traffic_overview_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_traffic_overview_export_30d",
+   "layer": "ADS",
+   "sql_derived": true
+  },
+  {
+   "table": "campus_ads.ads_traffic_overview_nd",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_traffic_page_top_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_traffic_path_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_traffic_start_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_user_repurchase_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_user_repurchase_monthly",
+   "layer": "ADS",
+   "sql_derived": false
+  },
+  {
+   "table": "campus_ads.ads_user_retention_1d",
+   "layer": "ADS",
+   "sql_derived": false
+  }
+ ],
+ "edges": [
+  {
+   "from": "campus_ods.ods_goods_full",
+   "to": "campus_dim.dim_goods_full",
+   "file": "02_dim.sql"
+  },
+  {
+   "from": "campus_ods.ods_catelog_full",
+   "to": "campus_dim.dim_category",
+   "file": "02_dim.sql"
+  },
+  {
+   "from": "campus_ods.ods_user_inc",
+   "to": "campus_dim.dim_user_full",
+   "file": "02_dim.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_inc",
+   "to": "campus_dwd.dwd_trade_order_acc",
+   "file": "03_dwd.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_dwd.dwd_trade_order_acc",
+   "file": "03_dwd.sql"
+  },
+  {
+   "from": "campus_dim.dim_user_zip",
+   "to": "campus_dwd.dwd_trade_order_acc",
+   "file": "03_dwd.sql"
+  },
+  {
+   "from": "campus_ods.ods_order_info_inc",
+   "to": "campus_dwd.dwd_trade_order_acc",
+   "file": "03_dwd.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_dws.dws_trade_user_order_nd",
+   "file": "03b_snapshot_nd_td.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_dws.dws_trade_user_order_td",
+   "file": "03b_snapshot_nd_td.sql"
+  },
+  {
+   "from": "campus_ods.ods_goods_full",
+   "to": "campus_dwd.dwd_goods_change_inc",
+   "file": "03c_goods_change.sql"
+  },
+  {
+   "from": "campus_ods.ods_goods_full",
+   "to": "campus_dwd.dwd_trade_goods_snapshot_inc",
+   "file": "03d_dwd_goods_refund_favorite.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_refund_inc",
+   "to": "campus_dwd.dwd_trade_refund_acc",
+   "file": "03d_dwd_goods_refund_favorite.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_dwd.dwd_trade_refund_acc",
+   "file": "03d_dwd_goods_refund_favorite.sql"
+  },
+  {
+   "from": "campus_ods.ods_order_refund_info_inc",
+   "to": "campus_dwd.dwd_trade_refund_acc",
+   "file": "03d_dwd_goods_refund_favorite.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_user_favorite_inc",
+   "to": "campus_dwd.dwd_user_favorite_acc",
+   "file": "03d_dwd_goods_refund_favorite.sql"
+  },
+  {
+   "from": "campus_ods.ods_favor_info_inc",
+   "to": "campus_dwd.dwd_user_favorite_acc",
+   "file": "03d_dwd_goods_refund_favorite.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_comment_detail_inc",
+   "to": "campus_dwd.dwd_comment_detail_acc",
+   "file": "03e_dwd_comment_detail.sql"
+  },
+  {
+   "from": "campus_ods.ods_comment_info_inc",
+   "to": "campus_dwd.dwd_comment_detail_acc",
+   "file": "03e_dwd_comment_detail.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_dwd.dwd_comment_detail_acc",
+   "file": "03e_dwd_comment_detail.sql"
+  },
+  {
+   "from": "campus_dim.dim_user_zip",
+   "to": "campus_dwd.dwd_comment_detail_acc",
+   "file": "03e_dwd_comment_detail.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_dws.dws_trade_campus_order_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_goods_snapshot_inc",
+   "to": "campus_dws.dws_trade_goods_status_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_goods_change_inc",
+   "to": "campus_dws.dws_trade_goods_status_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_goods_snapshot_inc",
+   "to": "campus_dws.dws_trade_goods_category_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_goods_snapshot_inc",
+   "to": "campus_dws.dws_trade_goods_campus_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_refund_acc",
+   "to": "campus_dws.dws_trade_refund_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_refund_acc",
+   "to": "campus_dws.dws_trade_refund_reason_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_user_favorite_acc",
+   "to": "campus_dws.dws_user_favorite_goods_1d",
+   "file": "04_dws.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_goods_category_1d",
+   "to": "campus_ads.ads_goods_category_1d",
+   "file": "05_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_goods_category_1d",
+   "file": "05_ads.sql"
+  },
+  {
+   "from": "campus_dim.dim_category",
+   "to": "campus_ads.ads_goods_category_1d",
+   "file": "05_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_campus_order_1d",
+   "to": "campus_ads.ads_campus_trade_1d",
+   "file": "05_ads.sql"
+  },
+  {
+   "from": "campus_dim.dim_campus",
+   "to": "campus_ads.ads_campus_trade_1d",
+   "file": "05_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_comment_detail_acc",
+   "to": "campus_ads.ads_goods_comment_rank_1d",
+   "file": "05b_ads_engagement.sql"
+  },
+  {
+   "from": "campus_dws.dws_user_favorite_goods_1d",
+   "to": "campus_ads.ads_goods_favorite_conv_1d",
+   "file": "05b_ads_engagement.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_ads.ads_goods_favorite_conv_1d",
+   "file": "05b_ads_engagement.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_goods_favorite_conv_1d",
+   "file": "05b_ads_engagement.sql"
+  },
+  {
+   "from": "campus_ods.ods_event_log",
+   "to": "campus_dwd.dwd_traffic_page_log_inc",
+   "file": "06_traffic.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_dwd.dwd_traffic_page_detail_inc",
+   "file": "07_traffic_dws_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_detail_inc",
+   "to": "campus_dws.dws_traffic_session_1d",
+   "file": "07_traffic_dws_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_detail_inc",
+   "to": "campus_dws.dws_traffic_page_1d",
+   "file": "07_traffic_dws_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_campus_order_1d",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_ads.ads_trade_overview_ext_1d",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_ads.ads_traffic_overview_export_30d",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_goods_status_1d",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_ads.ads_refund_analysis_1d",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_refund_1d",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_dws.dws_traffic_page_1d",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_detail_inc",
+   "to": "campus_ads.ads_dq_rule_result",
+   "file": "08_dq_check.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_dq_rule_daily",
+   "file": "08b_dq_daily.sql"
+  },
+  {
+   "from": "campus_ads.ads_dq_rule_daily",
+   "to": "campus_ads.ads_dq_rule_daily_export",
+   "file": "08b_dq_daily.sql"
+  },
+  {
+   "from": "campus_ods.ods_order_info_inc",
+   "to": "campus_dwd.dwd_trade_order_inc",
+   "file": "09b_dwd_merge_cdc.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_dwd.dwd_trade_order_inc",
+   "file": "09b_dwd_merge_cdc.sql"
+  },
+  {
+   "from": "campus_dim.dim_user_zip",
+   "to": "campus_dwd.dwd_trade_order_inc",
+   "file": "09b_dwd_merge_cdc.sql"
+  },
+  {
+   "from": "campus_ods.ods_order_refund_info_inc",
+   "to": "campus_dwd.dwd_trade_refund_inc",
+   "file": "09c_dwd_merge_interaction.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_dwd.dwd_trade_refund_inc",
+   "file": "09c_dwd_merge_interaction.sql"
+  },
+  {
+   "from": "campus_ods.ods_comment_info_inc",
+   "to": "campus_dwd.dwd_comment_detail_inc",
+   "file": "09c_dwd_merge_interaction.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_dwd.dwd_comment_detail_inc",
+   "file": "09c_dwd_merge_interaction.sql"
+  },
+  {
+   "from": "campus_dim.dim_user_zip",
+   "to": "campus_dwd.dwd_comment_detail_inc",
+   "file": "09c_dwd_merge_interaction.sql"
+  },
+  {
+   "from": "campus_ods.ods_favor_info_inc",
+   "to": "campus_dwd.dwd_user_favorite_inc",
+   "file": "09c_dwd_merge_interaction.sql"
+  },
+  {
+   "from": "campus_ods.ods_event_log",
+   "to": "campus_dwd.dwd_traffic_device_log_inc",
+   "file": "10_device_dws_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_device_log_inc",
+   "to": "campus_ads.ads_traffic_device_top_1d",
+   "file": "10_device_dws_ads.sql"
+  },
+  {
+   "from": "campus_ods.ods_event_start_log",
+   "to": "campus_dwd.dwd_traffic_start_log_inc",
+   "file": "11_traffic_start.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_start_log_inc",
+   "to": "campus_dws.dws_traffic_start_1d",
+   "file": "11_traffic_start.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_traffic_path_1d",
+   "file": "12_traffic_path.sql"
+  },
+  {
+   "from": "campus_ods.ods_event_log",
+   "to": "campus_dwd.dwd_traffic_page_log_inc",
+   "file": "13_backfill_traffic.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_dwd.dwd_traffic_page_detail_inc",
+   "file": "13_backfill_traffic.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_detail_inc",
+   "to": "campus_dws.dws_traffic_session_1d",
+   "file": "13_backfill_traffic.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_detail_inc",
+   "to": "campus_dws.dws_traffic_page_1d",
+   "file": "13_backfill_traffic.sql"
+  },
+  {
+   "from": "campus_ods.ods_event_log",
+   "to": "campus_dwd.dwd_traffic_device_log_inc",
+   "file": "14_backfill_device_start.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_device_log_inc",
+   "to": "campus_ads.ads_traffic_device_top_1d",
+   "file": "14_backfill_device_start.sql"
+  },
+  {
+   "from": "campus_ods.ods_event_start_log",
+   "to": "campus_dwd.dwd_traffic_start_log_inc",
+   "file": "14_backfill_device_start.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_start_log_inc",
+   "to": "campus_dws.dws_traffic_start_1d",
+   "file": "14_backfill_device_start.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_traffic_overview_1d",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dws.dws_traffic_session_1d",
+   "to": "campus_ads.ads_traffic_overview_1d",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_detail_inc",
+   "to": "campus_ads.ads_traffic_channel_1d",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dws.dws_traffic_session_1d",
+   "to": "campus_ads.ads_traffic_channel_1d",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_detail_inc",
+   "to": "campus_ads.ads_traffic_page_top_1d",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_traffic_overview_nd",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dws.dws_traffic_session_1d",
+   "to": "campus_ads.ads_traffic_overview_nd",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_ads.ads_traffic_overview_nd",
+   "to": "campus_ads.ads_traffic_overview_export_30d",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_traffic_path_1d",
+   "file": "15_traffic_ads_30d.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_trade_overview_ext_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_goods_status_1d",
+   "to": "campus_ads.ads_trade_overview_ext_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dim.dim_user_full",
+   "to": "campus_ads.ads_trade_overview_ext_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_refund_1d",
+   "to": "campus_ads.ads_trade_overview_ext_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_order_trend_7d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_seller_rank_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dim.dim_user_full",
+   "to": "campus_ads.ads_seller_rank_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_goods_campus_1d",
+   "to": "campus_ads.ads_trade_campus_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_funnel_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_funnel_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_user_retention_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_goods_cycle_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_ads.ads_goods_cycle_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_user_order_nd",
+   "to": "campus_ads.ads_user_repurchase_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_user_repurchase_monthly",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_monthly_order",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_refund_1d",
+   "to": "campus_ads.ads_refund_analysis_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_refund_analysis_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_refund_reason_1d",
+   "to": "campus_ads.ads_refund_analysis_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_refund_reason_1d",
+   "to": "campus_ads.ads_refund_reason_1d",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_trade_order_acc",
+   "to": "campus_ads.ads_dashboard_rules",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_ads.ads_dashboard_rules",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_trade_user_order_td",
+   "to": "campus_ads.ads_dashboard_rules",
+   "file": "16_dashboard_ads.sql"
+  },
+  {
+   "from": "campus_dws.dws_traffic_session_1d",
+   "to": "campus_ads.ads_traffic_daily_30d",
+   "file": "17_ads_export_tables.sql"
+  },
+  {
+   "from": "campus_dwd.dwd_traffic_page_log_inc",
+   "to": "campus_ads.ads_traffic_daily_30d",
+   "file": "17_ads_export_tables.sql"
+  },
+  {
+   "from": "campus_dws.dws_traffic_start_1d",
+   "to": "campus_ads.ads_traffic_start_1d",
+   "file": "17_ads_export_tables.sql"
+  },
+  {
+   "from": "campus_dim.dim_goods_full",
+   "to": "campus_dwd.dwd_trade_order_acc",
+   "file": "_rebuild_acc.sql"
+  },
+  {
+   "from": "campus_dim.dim_user_zip",
+   "to": "campus_dwd.dwd_trade_order_acc",
+   "file": "_rebuild_acc.sql"
+  }
+ ]
+}

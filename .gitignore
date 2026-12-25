@@ -1,0 +1,14 @@
+# 本地配置与产物不入库
+.env
+*.pyc
+__pycache__/
+logs/
+.venv/
+venv/
+
+# 上传的商品图（体积大，且属于运行时数据）
+campus-market-backend/static/uploads/
+
+# 数仓中间产物
+bigdata/etl/data/
+bigdata/logs/

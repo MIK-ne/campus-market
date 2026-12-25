@@ -1,0 +1,458 @@
+{
+  "version": 2,
+  "engine": "hive",
+  "note": "Hive 版数仓任务声明。后端「数仓」页的层卡片、任务清单、按层执行全部读这份配置；脚本实际跑在 hadoop102 的 /opt/module/campus/bigdata 下，由后端通过 SSH 触发。",
+  "host": "192.168.10.102",
+  "projectDir": "/opt/module/campus",
+  "tasks": [
+    {
+      "id": "hive_ods",
+      "layer": "ODS",
+      "desc": "贴源层：商品/类目每日全量落到 campus_ods",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/01a_ods_full.sql"
+      ],
+      "depends": [],
+      "produces": [
+        "ods_goods_full",
+        "ods_catelog_full"
+      ]
+    },
+    {
+      "id": "hive_ods_inc",
+      "layer": "ODS",
+      "desc": "增量层：订单/退款/评论/收藏四张 binlog 增量表（type/ts/data/old + dt 分区）建表并挂当天分区",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/01e_ods_inc.sql"
+      ],
+      "depends": [
+        "hive_ods"
+      ],
+      "produces": [
+        "ods_order_info_inc",
+        "ods_order_refund_info_inc",
+        "ods_comment_info_inc",
+        "ods_favor_info_inc",
+        "ods_user_inc"
+      ]
+    },
+    {
+      "id": "hive_null_format",
+      "layer": "ODS",
+      "desc": "贴源层：流量域（页面/启动/事件）建表",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/00_traffic_ddl.sql"
+      ],
+      "depends": [],
+      "produces": [
+        "ods_event_log",
+        "ods_event_start_log",
+        "dwd_traffic_page_log_inc",
+        "dwd_traffic_page_detail_inc",
+        "dwd_traffic_device_log_inc",
+        "dwd_traffic_start_log_inc",
+        "dws_traffic_page_1d",
+        "dws_traffic_session_1d",
+        "dws_traffic_start_1d"
+      ]
+    },
+    {
+      "id": "hive_dim",
+      "layer": "DIM",
+      "desc": "维度层：商品/用户/日期三张维度表，落在独立库 campus_dim",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/02_dim.sql"
+      ],
+      "depends": [
+        "hive_ods"
+      ],
+      "produces": [
+        "dim_campus",
+        "dim_category",
+        "dim_goods_full",
+        "dim_user_full"
+      ]
+    },
+    {
+      "id": "hive_dim_zip",
+      "layer": "DIM",
+      "desc": "维度拉链：dim_goods_full / dim_user_zip 按 start_date、end_date 记版本",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/02b_dim_zip.sql"
+      ],
+      "depends": [
+        "hive_dim"
+      ],
+      "produces": [
+        "dim_user_zip",
+        "dim_user_zip_tmp"
+      ]
+    },
+    {
+      "id": "hive_dwd",
+      "layer": "DWD",
+      "desc": "明细层：交易明细、在售快照、流量明细（页面/启动/机型）",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/03_dwd.sql"
+      ],
+      "depends": [
+        "hive_dwd_merge",
+        "hive_dim",
+        "hive_dim_zip",
+        "hive_ods_inc"
+      ],
+      "produces": [
+        "dwd_trade_order_acc",
+        "dwd_trade_order_inc"
+      ]
+    },
+    {
+      "id": "hive_dwd_merge",
+      "layer": "DWD",
+      "desc": "订单增量合并：解析 ODS 订单增量，按 order_id 覆盖当日分区，delete 整单剔除",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/09b_dwd_merge_cdc.sql"
+      ],
+      "depends": [
+        "hive_ods_inc"
+      ],
+      "produces": [
+        "dwd_trade_order_inc"
+      ]
+    },
+    {
+      "id": "hive_nd_td",
+      "layer": "DWS",
+      "desc": "周期快照：用户最近 7/30 日与累计下单（nd/td）",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/03b_snapshot_nd_td.sql"
+      ],
+      "depends": [
+        "hive_dwd"
+      ],
+      "produces": [
+        "dws_trade_user_order_nd",
+        "dws_trade_user_order_td"
+      ]
+    },
+    {
+      "id": "hive_dwd_comment",
+      "layer": "DWD",
+      "desc": "留言明细：留言 × 商品 × 用户，供互动 ADS 使用",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/03e_dwd_comment_detail.sql"
+      ],
+      "depends": [
+        "hive_dwd_merge2",
+        "hive_backfill"
+      ],
+      "produces": [
+        "dwd_comment_detail_acc",
+        "dwd_comment_detail_inc"
+      ]
+    },
+    {
+      "id": "hive_goods_change",
+      "layer": "DWD",
+      "desc": "商品变更识别：今日全量对比上一有效分区，输出 new/changed/deleted/same",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/03c_goods_change.sql"
+      ],
+      "depends": [
+        "hive_dwd_merge",
+        "hive_ods"
+      ],
+      "produces": [
+        "dwd_goods_change_inc"
+      ]
+    },
+    {
+      "id": "hive_dwd_goods",
+      "layer": "DWD",
+      "desc": "商品/退款/收藏 DWD 明细：ADS（含质检表）不再直连 ODS",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/03d_dwd_goods_refund_favorite.sql"
+      ],
+      "depends": [
+        "hive_goods_change",
+        "hive_dwd_merge2",
+        "hive_dim_zip",
+        "hive_backfill"
+      ],
+      "produces": [
+        "dwd_trade_goods_snapshot_inc",
+        "dwd_trade_refund_acc",
+        "dwd_user_favorite_acc",
+        "dwd_trade_refund_inc",
+        "dwd_user_favorite_inc"
+      ]
+    },
+    {
+      "id": "hive_dwd_merge2",
+      "layer": "DWD",
+      "desc": "互动增量合并：解析 ODS 退款/评论/收藏增量，按主键覆盖当日分区",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/09c_dwd_merge_interaction.sql"
+      ],
+      "depends": [
+        "hive_ods_inc"
+      ],
+      "produces": [
+        "dwd_comment_detail_inc",
+        "dwd_trade_refund_inc",
+        "dwd_user_favorite_inc"
+      ]
+    },
+    {
+      "id": "hive_backfill",
+      "layer": "DWD",
+      "desc": "贴源层：首日历史装载（DataX 全量 TSV 转 bootstrap 分区）",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/00_ods_bootstrap.sql"
+      ],
+      "depends": [],
+      "produces": [
+        "ods_comment_info_inc",
+        "ods_favor_info_inc",
+        "ods_order_info_inc",
+        "ods_order_refund_info_inc",
+        "ods_user_inc",
+        "ods_comment_full",
+        "ods_favorite_full",
+        "ods_order_full",
+        "ods_refund_full",
+        "ods_user_full"
+      ]
+    },
+    {
+      "id": "hive_dws",
+      "layer": "DWS",
+      "desc": "轻度汇总：交易/流量按校区、渠道、页面、会话聚合",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/04_dws.sql"
+      ],
+      "depends": [
+        "hive_dwd",
+        "hive_goods_change",
+        "hive_dwd_goods",
+        "hive_dwd_comment",
+        "hive_nd_td"
+      ],
+      "produces": [
+        "dws_trade_campus_order_1d",
+        "dws_trade_goods_campus_1d",
+        "dws_trade_goods_category_1d",
+        "dws_trade_goods_status_1d",
+        "dws_trade_refund_1d",
+        "dws_trade_refund_reason_1d",
+        "dws_user_favorite_goods_1d"
+      ]
+    },
+    {
+      "id": "hive_ads",
+      "layer": "ADS",
+      "desc": "应用层：交易域指标表 + 大屏 13 张专用表",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/05_ads.sql"
+      ],
+      "depends": [
+        "hive_dws"
+      ],
+      "produces": [
+        "ads_campus_trade_1d",
+        "ads_goods_category_1d"
+      ]
+    },
+    {
+      "id": "hive_engagement",
+      "layer": "ADS",
+      "desc": "互动指标：留言热度榜 + 收藏转化（读 DWD 留言 / DWS 收藏汇总）",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/05b_ads_engagement.sql"
+      ],
+      "depends": [
+        "hive_dws",
+        "hive_dwd_comment"
+      ],
+      "produces": [
+        "ads_goods_comment_rank_1d",
+        "ads_goods_favorite_conv_1d"
+      ]
+    },
+    {
+      "id": "hive_traffic",
+      "layer": "ADS",
+      "desc": "流量域：30 天埋点回填 + 流量指标（PV/UV/跳出/停留）",
+      "cmd": [
+        "bash",
+        "bigdata/etl/5_run_traffic.sh",
+        "${dt}"
+      ],
+      "depends": [
+        "hive_dws"
+      ],
+      "produces": [
+        "ads_traffic_overview_1d",
+        "ads_traffic_channel_1d",
+        "ads_traffic_page_top_1d",
+        "ads_traffic_path_1d"
+      ]
+    },
+    {
+      "id": "hive_dashboard",
+      "layer": "ADS",
+      "desc": "大屏层：13 张专用指标表（漏斗/留存/周转/复购/退款/规则/趋势）",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/16_dashboard_ads.sql"
+      ],
+      "depends": [
+        "hive_ads",
+        "hive_engagement",
+        "hive_traffic"
+      ],
+      "produces": [
+        "ads_dashboard_rules",
+        "ads_funnel_1d",
+        "ads_goods_cycle_1d",
+        "ads_monthly_order",
+        "ads_order_trend_7d",
+        "ads_refund_analysis_1d",
+        "ads_refund_reason_1d",
+        "ads_seller_rank_1d",
+        "ads_trade_campus_1d",
+        "ads_trade_overview_ext_1d",
+        "ads_user_repurchase_1d",
+        "ads_user_retention_1d"
+      ]
+    },
+    {
+      "id": "dq_check",
+      "layer": "ADS",
+      "desc": "数据质量 · 表级：12 条六性规则，只覆盖当前快照日",
+      "cmd": [
+        "hive",
+        "--hivevar",
+        "dt=${dt}",
+        "-f",
+        "bigdata/sql/08_dq_check.sql"
+      ],
+      "depends": [
+        "hive_ads",
+        "hive_dashboard",
+        "hive_traffic"
+      ],
+      "produces": [
+        "ads_dq_rule_result"
+      ]
+    },
+    {
+      "id": "dq_daily",
+      "layer": "ADS",
+      "desc": "数据质量 · 日级：4 条规则逐天算，30 天数据出趋势",
+      "cmd": [
+        "hive",
+        "-f",
+        "bigdata/sql/08b_dq_daily.sql"
+      ],
+      "depends": [
+        "hive_dashboard"
+      ],
+      "produces": [
+        "ads_dq_rule_daily",
+        "ads_dq_rule_daily_export"
+      ]
+    },
+    {
+      "id": "sync_mysql",
+      "layer": "ADS",
+      "desc": "报表数据导出：24 张 ADS + 2 张质检表经 DataX 导出到 MySQL campus_market_dw.ads_*",
+      "cmd": [
+        "bash",
+        "bigdata/datax/run_export_all.sh",
+        "${dt}"
+      ],
+      "depends": [
+        "hive_dashboard",
+        "hive_engagement",
+        "dq_check",
+        "dq_daily"
+      ],
+      "produces": [
+        "ads_trade_overview_ext_1d",
+        "ads_traffic_overview_export_30d",
+        "ads_traffic_daily_30d",
+        "ads_dashboard_rules",
+        "ads_dq_rule_result",
+        "ads_dq_rule_daily_export"
+      ]
+    }
+  ]
+}

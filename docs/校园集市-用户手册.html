@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>校园集市 · 用户手册 V2.0（已修正版）</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #1f2937;
+      line-height: 1.65;
+      font-size: 10.5pt;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      background: #fff;
+    }
+    .cover {
+      border: 2px solid #076653;
+      border-radius: 10px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #f0f9f6 0%, #ffffff 100%);
+      page-break-after: always;
+    }
+    .cover-tag {
+      display: inline-block;
+      background: #076653;
+      color: #fff;
+      font-size: 9pt;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .cover h1 {
+      font-size: 26pt;
+      color: #076653;
+      margin: 6px 0 8px;
+      border: none;
+      padding: 0;
+    }
+    .cover .subtitle {
+      font-size: 12pt;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 16pt;
+      color: #076653;
+      border-bottom: 2px solid #076653;
+      padding-bottom: 4px;
+      margin: 22px 0 10px;
+    }
+    h2 {
+      font-size: 12.5pt;
+      color: #0f4c3a;
+      margin: 14px 0 6px;
+    }
+    p { margin: 6px 0; }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin: 3px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e6f4ef;
+      color: #0f4c3a;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f4c3a;
+    }
+    pre {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .tip {
+      border-left: 4px solid #076653;
+      background: #f0f9f6;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-size: 9.5pt;
+      border-radius: 0 4px 4px 0;
+    }
+    .meta-caption {
+      font-size: 9pt;
+      color: #475569;
+      font-weight: 600;
+      margin: 8px 0 2px;
+    }
+    .flow {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 9.2pt;
+      margin: 8px 0 12px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-tag">数据仓库课程设计答辩交付文档 · 已按源码校对修正</div>
+  <p style="color:#374151;margin:0;">校园集市 · 校园二手物品撮合平台与离线数仓</p>
+  <h1>用户手册</h1>
+  <div class="subtitle">User Manual　业务平台使用 × 离线数仓运行 × 按天回流</div>
+  <table>
+    <tr><th style="width:28%;">项目</th><th>内容</th></tr>
+    <tr><td>文档编号</td><td>CM-UM-001</td></tr>
+    <tr><td>文档版本</td><td>V2.0（按 v19.6 源码重制并校对修正）</td></tr>
+    <tr><td>编写日期</td><td>2026-12-21</td></tr>
+    <tr><td>适用系统</td><td>校园集市业务平台 v19.6（FastAPI + Vue 3 零构建 + MySQL，前后端同源单端口）</td></tr>
+    <tr><td>配套文档</td><td>《校园集市-需求规格说明书》（CM-SRS-001）、《校园集市-答辩汇报-v19.6-已修正.pptx》</td></tr>
+    <tr><td>项目成员</td><td>戴柯宇（项目经理）、金成炜（前端）、潜洪冰（后端 &amp; 数仓）</td></tr>
+  </table>
+</div>
+
+<h1>修订记录</h1>
+<table>
+  <tr><th style="width:22%;">版本 / 日期</th><th>修订说明</th><th style="width:24%;">编写 / 评审</th></tr>
+  <tr><td>V2.0　2026-12-21</td><td>按 v19.6 源码重制：单端口 8099 启动、17 路由模块 84 接口、五层 70 表数仓、26 个回流作业、PBKDF2 口令、回归全过；并修正启动脚本路径、<code>db/business_data.sql.gz</code>、<code>/#/admin</code>、<code>/api/trust/sellers</code>、<code>MYSQL_POOL</code> 与 503 降级口径等细节。</td><td>戴柯宇 / 金成炜 / 潜洪冰</td></tr>
+</table>
+
+<h1>1 手册说明</h1>
+<h2>1.1 编写目的与适用对象</h2>
+<p>本手册面向首次接触本项目的使用者与维护者，说明如何启动校园集市业务平台、各角色如何完成日常操作，以及离线数仓如何采集、加工与回流数据。按本手册从第 3 章依次操作，即可从零复现完整的演示环境。</p>
+<ul>
+  <li><strong>演示者 / 答辩人</strong>：第 3、4、11 章 + 第 9、10 章，用于现场演示与答辩。</li>
+  <li><strong>普通用户、卖家、管理员</strong>：第 5~8 章，按角色查阅操作步骤。</li>
+  <li><strong>运维 / 维护同学</strong>：第 3、9、10、11 章，处理启动、采集、数仓与常见故障。</li>
+</ul>
+
+<h2>1.2 版本与配套文档</h2>
+<p>本手册对应业务平台 v19.6。前后端同源，仅监听一个端口 <code>8099</code>；前端为零构建 Vue 3，通过 <code>frontend/index.html</code> 中的本地 <code>&lt;script src="vendor/..."&gt;</code> 引入 Vue 3、Vue Router、Element Plus 与 ECharts 5.6.0，无需 Node/npm 打包，也不依赖 CDN 或 <code>import map</code>。相关文档：后端接口与开发说明见 <code>campus-market-backend/README.md</code>；采集与数仓细节见 <code>bigdata/README.md</code>；需求与口径见配套《需求规格说明书》。</p>
+
+<h2>1.3 符号与约定</h2>
+<div class="meta-caption">表 1-1 本手册的排版约定</div>
+<table>
+  <tr><th style="width:22%;">写法</th><th>含义</th><th style="width:28%;">示例</th></tr>
+  <tr><td><code>「...」</code></td><td>界面上的按钮、标签、菜单或栏目名称</td><td>点击「发布闲置」</td></tr>
+  <tr><td>等宽字体</td><td>命令、路径、文件名、字段名或接口</td><td><code>python server.py</code></td></tr>
+  <tr><td>提示框</td><td>注意事项、口径提醒或易错点</td><td>见下方“提示”框</td></tr>
+  <tr><td>步骤 1 / 2 / ...</td><td>同一操作内需按顺序完成的动作</td><td>“步骤 2 打开浏览器”</td></tr>
+</table>
+
+<h1>2 系统概览</h1>
+<h2>2.1 能做什么</h2>
+<p>校园集市是一个面向高校学生的校园二手物品撮合平台：买家可以逛首页、搜索筛选、收藏留言、在线聊天、下单成交；卖家可以发布与管理闲置、上传图片、用「AI 一键生成描述」写文案、上下架商品；管理员可以审核商品、管理用户与公告、查看数据统计与运营大屏。系统还包含一条数据链路：把业务库与埋点日志采集到 HDFS，经 Hive 五层加工成 70 张表，再由 26 个 DataX 作业回流到 MySQL，反哺首页热榜、卖家信任标识与各类统计大屏。</p>
+<div class="meta-caption">表 2-1 角色与可用功能</div>
+<table>
+  <tr><th style="width:20%;">角色</th><th>可用功能</th><th style="width:18%;">入口</th></tr>
+  <tr><td>游客（未登录）</td><td>浏览首页、搜索筛选、查看商品详情与公告、注册登录</td><td><code>/#/</code></td></tr>
+  <tr><td>买家</td><td>收藏、浏览历史、留言、下单、支付、聊天、个人中心</td><td><code>/#/</code></td></tr>
+  <tr><td>卖家</td><td>发布闲置、编辑上下架、回复留言、聊天、查看卖出订单</td><td><code>/#/</code></td></tr>
+  <tr><td>管理员</td><td>商品审核、商品管理、用户管理、公告管理、数据统计、运营大屏、数据分析、数仓（含质检）</td><td><code>/#/admin</code></td></tr>
+</table>
+
+<h2>2.2 演示账号</h2>
+<p>随包数据为脱敏库，全部账号口令统一为 <code>123456</code>。打开首页时加 <code>?demo=1</code>，登录页会出现快捷填入入口，一键填入下列账号。</p>
+<div class="meta-caption">表 2-2 演示账号一览</div>
+<table>
+  <tr><th style="width:20%;">账号</th><th style="width:14%;">口令</th><th style="width:18%;">角色</th><th>用途</th></tr>
+  <tr><td><code>00000000228</code></td><td><code>123456</code></td><td>普通买家</td><td>浏览、收藏、下单、聊天、个人中心</td></tr>
+  <tr><td><code>00000000009</code></td><td><code>123456</code></td><td>管理员</td><td>进入后台、商品审核、数仓与大屏</td></tr>
+  <tr><td><code>00000000006</code></td><td><code>123456</code></td><td>已冻结</td><td>演示登录拦截与风控</td></tr>
+</table>
+<div class="tip"><strong>提示</strong>：口令已由 PBKDF2-SHA256 加盐存储；若用老版本 MD5 口令登录，系统会自动升级为 PBKDF2。演示账号为本机脱敏数据，请勿用于生产。</div>
+
+<h2>2.3 界面导航</h2>
+<div class="meta-caption">表 2-3 页面入口与说明</div>
+<table>
+  <tr><th style="width:26%;">入口</th><th>说明</th></tr>
+  <tr><td>首页 <code>/</code>（<code>/#/</code>）</td><td>商品瀑布流、搜索筛选、分类导航、热榜与信任标识</td></tr>
+  <tr><td>移动端自适应</td><td>同一页面在手机浏览器下自动切换为单列布局</td></tr>
+  <tr><td>后台 <code>/#/admin</code></td><td>管理员登录后可见，含 8 个页签（Vue Router Hash 模式）</td></tr>
+  <tr><td><code>/health</code></td><td>健康检查，正常返回 <code>{"status":"ok"}</code></td></tr>
+  <tr><td><code>/docs</code></td><td>FastAPI 接口文档（<code>SHOW_DOCS=1</code> 时开放）</td></tr>
+</table>
+
+<h1>3 启动与停止（业务平台）</h1>
+<h2>3.1 运行前检查</h2>
+<div class="meta-caption">表 3-1 启动前检查清单</div>
+<table>
+  <tr><th style="width:20%;">组件</th><th style="width:36%;">要求</th><th>快速确认方式</th></tr>
+  <tr><td>MySQL</td><td>本机 3306 端口；存在业务库 <code>campus_market</code>（含 <code>t_shop_*</code> 表）</td><td>客户端连接后执行 <code>USE campus_market; SHOW TABLES;</code></td></tr>
+  <tr><td>Python 虚拟环境</td><td><code>campus-market-backend/.venv</code>，已装 <code>fastapi</code>、<code>uvicorn</code>、<code>pymysql</code> 等依赖</td><td><code>.venv\Scripts\python.exe -c "import fastapi, uvicorn, pymysql"</code></td></tr>
+  <tr><td>数据库配置</td><td><code>campus-market-backend/.env</code> 的连接信息与本机一致</td><td>默认 <code>127.0.0.1:3306 / root / 123456 / campus_market</code></td></tr>
+  <tr><td>端口</td><td>后端 8099 未被其他程序占用</td><td><code>netstat -ano | findstr :8099</code> 无输出即正常</td></tr>
+</table>
+
+<h2>3.2 启动步骤</h2>
+<p><strong>方式一（推荐）</strong>：双击 <code>campus-market-backend/start-server.bat</code>。脚本会自动检查环境并启动后端，打开浏览器访问 <code>http://127.0.0.1:8099/?demo=1</code>。弹出的命令行窗口不要关闭。</p>
+<p><strong>方式二（命令行）</strong>：在 <code>campus-market-backend/</code> 目录执行：</p>
+<pre>cd campus-market-backend
+.venv\Scripts\python.exe server.py
+# 浏览器打开 http://127.0.0.1:8099/?demo=1</pre>
+<p><strong>成功判据</strong>：① 浏览器出现商品列表；② 访问 <code>http://127.0.0.1:8099/health</code> 返回 <code>{"status":"ok"}</code>；③ 开启 <code>SHOW_DOCS=1</code> 时访问 <code>http://127.0.0.1:8099/docs</code> 可看到接口文档。</p>
+<div class="tip"><strong>提示</strong>：前后端同源单端口。页面骨架 <code>frontend/index.html</code> 必须由 <code>server.py</code> 在 8099 端口托管，直接双击 HTML 文件会看到空白页。若 8099 被占用，可用 <code>set PORT=3001</code> 后启动，再访问 3001 端口。</div>
+
+<h2>3.3 停止与重启</h2>
+<ul>
+  <li><strong>停止</strong>：在命令行窗口按 <code>Ctrl+C</code> 或直接关闭窗口即可。</li>
+  <li><strong>重启</strong>：修改代码或 <code>.env</code> 后，重新执行 3.2；数据库中的数据不会丢失。</li>
+  <li><strong>重置演示数据</strong>：重新导入 <code>db/business.sql</code> 与解压后的 <code>db/business_data.sql.gz</code>（会清空现有业务数据，操作前请确认）。</li>
+</ul>
+
+<h1>4 游客使用（未登录）</h1>
+<h2>4.1 浏览与筛选</h2>
+<p>打开首页后，商品以卡片形式展示图片、标题、价格与校区。顶部搜索框支持按关键词检索，筛选栏可按分类、校区、价格区间过滤；点击卡片进入商品详情，可查看大图、描述、卖家信息与留言区。首页还展示由数仓反哺的分类热榜与卖家信任标识。</p>
+<ul>
+  <li><strong>搜索</strong>：输入关键词后回车，列表按相关度刷新。</li>
+  <li><strong>筛选</strong>：选择分类 / 校区 / 价格区间，结果实时收敛。</li>
+  <li><strong>详情</strong>：点击商品卡片，查看完整描述与卖家信息；收藏、留言、下单需先登录。</li>
+</ul>
+
+<h2>4.2 查看公告</h2>
+<p>首页公告栏展示管理员发布的站内公告，按发布时间倒序排列，点击标题可查看正文。</p>
+
+<h2>4.3 注册与登录</h2>
+<p>点击右上角「登录/注册」，切换到注册页填写手机号、口令与昵称；已有账号直接登录。演示时建议用 <code>?demo=1</code> 页面提供的快捷填入。</p>
+<div class="meta-caption">表 4-1 注册与登录填写说明</div>
+<table>
+  <tr><th style="width:22%;">字段</th><th>说明</th></tr>
+  <tr><td>手机号</td><td>作为账号唯一标识，演示账号为 11 位脱敏号码</td></tr>
+  <tr><td>口令</td><td>至少 6 位；服务端以 PBKDF2-SHA256 加盐存储</td></tr>
+  <tr><td>昵称 / 校区</td><td>用于展示与信任标识；注册时填写</td></tr>
+  <tr><td>登录拦截</td><td>连续失败达到阈值会在时间窗内锁定；冻结账号无法登录</td></tr>
+</table>
+
+<h1>5 买家使用</h1>
+<h2>5.1 收藏与浏览历史</h2>
+<p>登录后在商品详情点击「收藏」即可加入收藏夹；「我的」页可查看收藏列表与浏览历史，便于再次查找。</p>
+
+<h2>5.2 留言与回复</h2>
+<p>在商品详情底部留言区输入内容并发布，卖家可在「我收到的留言」中回复；留言与回复按时间顺序展示。</p>
+
+<h2>5.3 下单、支付与成交</h2>
+<p>在商品详情点击「立即购买」，确认收货信息与数量后提交订单。订单按状态流转；系统支持“提交订单 → 完成支付 → 交易成交”的推进，状态定义见下表。</p>
+<div class="meta-caption">表 5-1 订单状态与可执行操作</div>
+<table>
+  <tr><th style="width:22%;">状态</th><th style="width:36%;">含义</th><th>买家可执行操作</th></tr>
+  <tr><td>待支付</td><td>订单已创建，等待付款</td><td>支付、取消订单</td></tr>
+  <tr><td>已支付</td><td>付款完成，等待卖家交付 / 成交</td><td>催促、申请取消</td></tr>
+  <tr><td>已完成（<code>done</code>）</td><td>交易成交，计入成交订单统计</td><td>查看</td></tr>
+  <tr><td>已取消</td><td>订单关闭，不计入成交</td><td>查看</td></tr>
+</table>
+<div class="tip"><strong>提示（成交口径）</strong>：统计口径以 <code>status='done'</code> 的订单为准；退款为独立记录，不计入成交金额。演示数据为历史沉淀，交易流程无强制线上退款环节。</div>
+
+<h2>5.4 与卖家聊天</h2>
+<p>在商品详情点击「联系卖家」进入聊天页；消息通过 WebSocket（<code>/api/ws</code>）实时推送，未读消息有角标提示。</p>
+
+<h2>5.5 个人中心（「我的」）</h2>
+<p>个人中心汇总我的收藏、浏览历史、留言、我买到的订单与聊天会话，并提供资料修改与退出登录。</p>
+
+<h1>6 卖家使用</h1>
+<h2>6.1 发布闲置</h2>
+<p>点击「发布闲置」，填写标题、分类、价格、校区、描述并上传图片；可用「AI 一键生成描述」自动撰写文案，提交后进入审核。</p>
+<div class="meta-caption">表 6-1 发布表单字段</div>
+<table>
+  <tr><th style="width:20%;">字段</th><th style="width:12%;">必填</th><th>说明</th></tr>
+  <tr><td>标题</td><td>是</td><td>商品名称，用于列表与搜索</td></tr>
+  <tr><td>分类 / 校区</td><td>是</td><td>决定筛选归类与校区成交统计</td></tr>
+  <tr><td>价格</td><td>是</td><td>单位元，正数</td></tr>
+  <tr><td>图片</td><td>否</td><td>可上传多张（单张 ≤ 10MB，最多 5 张），首图作为封面</td></tr>
+  <tr><td>描述</td><td>否</td><td>可用 AI 一键生成</td></tr>
+</table>
+
+<h2>6.2 我的闲置：审核、编辑与上下架</h2>
+<p>「我的闲置」列出自己发布的商品及审核状态。审核通过后商品对外可见；可编辑信息、上架或下架。</p>
+<div class="meta-caption">表 6-2 我的闲置中的可用操作</div>
+<table>
+  <tr><th style="width:24%;">操作</th><th>效果</th></tr>
+  <tr><td>编辑</td><td>修改标题、价格、描述等，重新提交</td></tr>
+  <tr><td>上架 / 下架</td><td>切换商品是否对外展示（预订中 / 已售出不可下架）</td></tr>
+  <tr><td>查看审核状态</td><td>待审核 / 已通过 / 已拒绝</td></tr>
+</table>
+
+<h2>6.3 回复留言与聊天</h2>
+<p>在留言区回复买家提问；在聊天页与买家实时沟通，消息同样走 WebSocket 通道。</p>
+
+<h2>6.4 卖家订单（「我卖出的」）</h2>
+<p>查看买家下单记录，按状态推进交易；成交订单计入卖家排行与交易统计。</p>
+
+<h1>7 管理员使用</h1>
+<h2>7.1 进入后台</h2>
+<p>用管理员账号（<code>00000000009 / 123456</code>）登录后，点击右上角进入后台（路径为 <code>/#/admin</code>）。后台写接口要求管理员权限，统计大屏 / 画像类接口要求 <code>power ≥ 90</code>（普通用户为 <code>10</code>）。后台共 8 个页签：商品审核、商品管理、用户管理、公告管理、数据统计、运营大屏、数据分析、数仓。</p>
+
+<h2>7.2 商品管理（审核）</h2>
+<p>后台「商品审核」列出待审核商品，管理员可执行通过 / 拒绝；被拒绝的商品不会对外展示。「商品管理」用于管理全部商品。</p>
+
+<h2>7.3 用户管理</h2>
+<p>查看用户列表，可调整权限等级（<code>power</code>）、冻结 / 解冻账号；冻结后该账号无法登录。系统限制不能降级最后一个管理员。</p>
+
+<h2>7.4 公告管理</h2>
+<p>新增、编辑、删除站内公告，前台公告栏按发布时间倒序展示。</p>
+
+<h2>7.5 数据统计与运营大屏</h2>
+<p>后台「数据统计」提供 8 个 KPI 与 4 个分析面板，并含流量专题；「运营大屏」提供 6 个 KPI 与 9 张图。主指标全部来自回流的 <code>ads_*</code> 表（复购月度曲线读 <code>ads_user_repurchase_monthly</code>）。若尚未跑数仓回流、缺少主表 <code>ads_trade_overview_ext_1d</code>，接口 <code>GET /api/stats/dashboard</code> 会直接返回 <strong>HTTP 503</strong> 并提示缺失回流表，不会回落业务库现算。</p>
+<div class="meta-caption">表 7-1 大屏指标含义与口径</div>
+<table>
+  <tr><th style="width:24%;">指标</th><th>口径</th></tr>
+  <tr><td>成交总额</td><td><code>status='done'</code> 订单的金额合计</td></tr>
+  <tr><td>成交订单</td><td><code>status='done'</code> 的成交订单数</td></tr>
+  <tr><td>已售出（商品口径）</td><td>商品表 <code>trade_status='sold'</code> 的件数。历史订单对应的商品被删除后订单仍保留，所以这个数会略小于「成交订单」；两者差额来自已删除商品的历史订单，不是统计错误</td></tr>
+  <tr><td>在售商品</td><td>审核通过、已上架且交易状态为 <code>available</code> 的商品数</td></tr>
+  <tr><td>注册用户</td><td><code>t_shop_user</code> 总行数</td></tr>
+  <tr><td>订单总数</td><td>累计下单数（含已成交与已取消），同时是退款率的分母</td></tr>
+  <tr><td>净成交额</td><td>成交总额 − 已同意退款金额；申请中、已拒绝的退款不计入（钱没退出去，不能冲减收入）</td></tr>
+  <tr><td>退款率</td><td>退款单数 ÷ <strong>订单总数</strong>（下单数）。不用成交单数作分母：退款单里有相当一部分是未成交即取消的，除以成交数会得出偏高的比例</td></tr>
+  <tr><td>客单价</td><td>成交总额 ÷ <strong>成交订单数</strong>（<code>status='done'</code>），不是除以订单总数</td></tr>
+  <tr><td>30 日浏览量</td><td>近 30 日页面 PV（来自埋点会话还原）。与「数据分析」页漏斗首层「浏览商品」不是同一个数：后者只统计商品详情页浏览</td></tr>
+  <tr><td>30 日复购率</td><td>近 30 日下单 ≥ 2 次的用户占比</td></tr>
+</table>
+
+<h2>7.6 数仓与质量控制</h2>
+<p>后台没有独立的「质检」一级页签。全部数仓信息集中在「数仓」页签内：展示五层 70 张表的行数与可用状态（读取 <code>campus-market-backend/data/dw_overview.json</code>）、血缘关系，以及表级 12 条与日级 4 条质检规则的通过情况。质检 <code>FAIL</code> 会阻断导出，<code>WARN</code> 仅点名不阻断。</p>
+
+<h1>8 数据反哺场景（用户体验）</h1>
+<p>v19.6 的亮点是把离线数仓的分析结果回流到 MySQL 报表库，直接改善前台体验。本节说明游客 / 买家可直接感知的两处反哺。</p>
+
+<h2>8.1 首页热榜</h2>
+<p>首页热榜读取 <code>ads_goods_category</code> 与 <code>ads_seller_rank</code>，通过 <code>GET /api/hot/board</code> 提供，缓存 60 秒；回流数据缺失时返回空榜，不影响首页其他功能。</p>
+
+<h2>8.2 卖家信任标识</h2>
+<p>商品详情与卡片的信任信息通过 <code>GET /api/trust/sellers</code> 实时查询已完成订单数（<code>status='done'</code>）与注册填写的在校身份（<code>college / campus</code>），最多批量查询 60 个卖家 ID；两项齐全才标记为“已认证在校生”。</p>
+
+<h1>9 数据采集与离线数仓</h1>
+<h2>9.1 链路总览</h2>
+<p>采集链路为“四段式”：DataX 全量 + Maxwell 增量+ Flume 三段式埋点 + run_all.sh 串跑调度。业务库与埋点日志双线进入 HDFS，Hive 分层出指标，再由 DataX 回流 MySQL。</p>
+<div class="flow">
+  业务库 MySQL → DataX 3.0 全量 → HDFS <code>/campus/ods</code> → Hive（ODS → DIM → DWD → DWS → ADS） → DataX 26 作业回流 → MySQL <code>campus_market_dw</code><br>
+  业务库 binlog → Maxwell 1.48.0 → Kafka → Flume agent3 → ODS <code>_inc</code>（解析后由 09b/09c 并进 DWD）<br>
+  埋点 <code>page/start</code> → Flume agent1 → Kafka → Flume agent2 → HDFS 按天 gzip
+</div>
+<p>组件版本：Hadoop 3.3.6 / Hive 3.1.3（MR local）/ JDK 8（Maxwell 侧单独用 OpenJDK 11）/ Flume 1.10 / Kafka 3.0.0 / DataX 3.0 / Maxwell 1.48.0 / DolphinScheduler 2.0.5；集群为 <code>hadoop102</code>、<code>hadoop103</code>、<code>hadoop104</code> 三节点。</p>
+
+<h2>9.2 一键运行</h2>
+<p>在虚拟机 <code>hadoop102</code> 上执行 <code>bash bigdata/etl/run_all.sh 2026-12-16</code> 即可按八步串行跑完全链路；本机可用 <code>python bigdata/etl/run_all.py 2026-12-16</code> 触发虚拟机跑批并把结果拉回。Hive MR local 全链路约 11 分钟。首日历史由 <code>sql/00_ods_bootstrap.sql</code> 一次性灌成 <code>bootstrap-insert</code>，日常不再跑 7 张表全量导入。</p>
+<div class="meta-caption">表 9-1 <code>run_all.sh</code> 八步与作用</div>
+<table>
+  <tr><th style="width:12%;">步骤</th><th>作用</th></tr>
+  <tr><td>1/8</td><td>业务增量（Maxwell 全库 binlog → Kafka → Flume a3 → ODS 增量表；当天无增量则跳过合并）</td></tr>
+  <tr><td>2/8</td><td>全量维度表（DataX 抽商品、类目 2 张 → ODS 当日全量分区）</td></tr>
+  <tr><td>3/8</td><td>Hive 分层计算（ODS / DIM / DWD / DWS / ADS，DWD 之后接 09b 增量合并）</td></tr>
+  <tr><td>4/8</td><td>流量域近 30 日滚动（DWD → DWS → ADS；没有埋点分区则跳过）</td></tr>
+  <tr><td>5/8</td><td>大屏 ADS（13 张专用指标表，须早于 6/8 质检）</td></tr>
+  <tr><td>6/8</td><td>数据质量校验 · 表级（12 条六性规则 R07–R18 → <code>ads_dq_rule_result</code>）</td></tr>
+  <tr><td>7/8</td><td>数据质量校验 · 日级（4 条规则 × 30 天 → <code>ads_dq_rule_daily</code>）</td></tr>
+  <tr><td>8/8</td><td>报表数据导出到 MySQL（DataX，26 个作业）</td></tr>
+</table>
+
+<h2>9.3 回流与拉回</h2>
+<p>DataX 共 26 个作业（24 张 ADS + 2 张质检）把结果导出到 <code>hadoop102</code> MySQL 的 <code>campus_market_dw</code> 库（<code>ads_*</code> 表），再用 <code>9b_pull_hive_ads.py</code> 拉回本机。</p>
+
+<h2>9.4 校验与读法</h2>
+<div class="meta-caption">表 9-2 五层行数基线（共 70 张表，<code>dt=2026-12-16</code>）</div>
+<table>
+  <tr><th>层</th><th>Hive 库</th><th>表数</th><th>行数</th></tr>
+  <tr><td>ODS</td><td><code>campus_ods</code></td><td>10</td><td>115,831</td></tr>
+  <tr><td>DIM</td><td><code>campus_dim</code></td><td>5</td><td>57,943</td></tr>
+  <tr><td>DWD</td><td><code>campus_dwd</code></td><td>14</td><td>306,378</td></tr>
+  <tr><td>DWS</td><td><code>campus_dws</code></td><td>12</td><td>32,018</td></tr>
+  <tr><td>ADS</td><td><code>campus_ads</code></td><td>29</td><td>2,737</td></tr>
+  <tr><td><strong>合计</strong></td><td>—</td><td><strong>70</strong></td><td><strong>514,907</strong></td></tr>
+</table>
+<div class="tip"><strong>提示</strong>：ADS 层零直连 ODS。<code>bigdata/check_release.sh</code> 第 13 项会扫描 ADS SQL，发现直连 ODS 即判失败；70 张表当前全部可读（<code>unavailable=0</code>）。</div>
+
+<h1>10 数据质量与常见问题排查</h1>
+<h2>10.1 质量校验规则</h2>
+<p>表级共 12 条规则 <code>R07–R18</code>，其中 <code>R11–R14、R16–R18</code> 共 7 条涉及跨层一致性校验（<code>R15</code> 为客单价与 GMV/成交数自洽校验）；日级 4 条规则（<code>D01–D04</code>）覆盖近 30 天。<code>FAIL</code> 阻断导出，<code>WARN</code> 点名但不阻断；“无数据可查”判为 <code>WARN</code>。</p>
+
+<h2>10.2 故障现象与处理</h2>
+<div class="meta-caption">表 10-1 故障现象与处理</div>
+<table>
+  <tr><th style="width:34%;">现象</th><th>原因与处理</th></tr>
+  <tr><td>双击 <code>index.html</code> 页面空白</td><td>正常现象；必须通过 <code>http://127.0.0.1:8099/</code> 访问</td></tr>
+  <tr><td>启动报 <code>2003 Can't connect to MySQL</code></td><td>MySQL 未运行；手动启动 <code>mysqld</code> 服务后重试</td></tr>
+  <tr><td>启动报 <code>1045 Access denied</code></td><td><code>.env</code> 的 <code>MYSQL_PASSWORD</code> 与 root 密码不一致</td></tr>
+  <tr><td>8099 端口被占用</td><td><code>set PORT=3001</code> 后启动，访问 3001 端口</td></tr>
+  <tr><td>热榜空榜 / 大屏返回 503</td><td>缺少 Hive ADS 回流数据；热榜降级为空榜，大屏按设计返回 503，需跑通 <code>bigdata</code> 全链路</td></tr>
+  <tr><td>连接池耗尽（pool）</td><td>检查 <code>.env</code> 的 <code>MYSQL_POOL</code>；默认公式为 <code>min(40, max(8, 100 // max(1, WEB_WORKERS)))</code>（单进程默认 40，4 worker 默认 25），可按并发调大</td></tr>
+</table>
+
+<h1>11 建议演示流程（约 5 分钟）</h1>
+<div class="meta-caption">表 11-1 演示脚本</div>
+<table>
+  <tr><th style="width:10%;">幕</th><th style="width:42%;">操作</th><th>看点</th></tr>
+  <tr><td>1</td><td>双击 <code>campus-market-backend/start-server.bat</code>，打开 <code>/?demo=1</code></td><td>单端口秒起、快捷填入</td></tr>
+  <tr><td>2</td><td>买家登录，浏览首页、搜索筛选</td><td>热榜与信任标识（数仓反哺）</td></tr>
+  <tr><td>3</td><td>收藏、留言、下单、聊天</td><td>交易状态流转与 WebSocket 实时消息</td></tr>
+  <tr><td>4</td><td>切换管理员，进入 <code>/#/admin</code> 审核商品</td><td>权限分级（<code>power ≥ 90</code>）</td></tr>
+  <tr><td>5</td><td>打开「数据统计」/「运营大屏」</td><td>8 KPI / 4 面板 / 9 图，漏斗与流量专题</td></tr>
+  <tr><td>6</td><td>展示「数仓」页与五层 70 表</td><td>514,907 行可对账、质检规则</td></tr>
+</table>
+
+<h1>附录 A 命令速查</h1>
+<div class="meta-caption">表 A-1 业务平台与数仓常用命令</div>
+<table>
+  <tr><th style="width:28%;">用途</th><th>命令</th></tr>
+  <tr><td>启动网站</td><td><code>python server.py</code>（或双击 <code>campus-market-backend/start-server.bat</code>）</td></tr>
+  <tr><td>健康检查</td><td><code>curl http://127.0.0.1:8099/health</code></td></tr>
+  <tr><td>接口文档</td><td>浏览器打开 <code>http://127.0.0.1:8099/docs</code>（需 <code>SHOW_DOCS=1</code>）</td></tr>
+  <tr><td>回归测试</td><td><code>.venv\Scripts\python.exe test_full.py</code>（143 项，详见第 11 章）</td></tr>
+  <tr><td>全链路跑批</td><td><code>bash bigdata/etl/run_all.sh 2026-12-16</code></td></tr>
+  <tr><td>本机一键跑批 + 拉回</td><td><code>python bigdata/etl/run_all.py 2026-12-16</code></td></tr>
+  <tr><td>刷新数仓概览</td><td><code>python bigdata/etl/dw_meta_export.py</code></td></tr>
+  <tr><td>ADS 回流导出</td><td><code>bash bigdata/datax/run_export_all.sh</code></td></tr>
+</table>
+
+</body>
+</html>

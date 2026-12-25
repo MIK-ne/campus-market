@@ -1,0 +1,72 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "${mysqlUser}",
+            "password": "${mysqlPassword}",
+            "connection": [
+              {
+                "querySql": [
+                  "SELECT IFNULL(id,'\\\\N'),IFNULL(cat_key,'\\\\N'),IFNULL(name,'\\\\N'),IFNULL(emoji,'\\\\N'),IFNULL(status,'\\\\N') FROM t_shop_catelog ORDER BY id"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://${mysqlHost}:3306/campus_market?useUnicode=true&characterEncoding=utf8"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop102:8020",
+            "hadoopConfig": {
+              "dfs.replication": "1"
+            },
+            "fileType": "text",
+            "path": "/campus/ods/catalog/dt=${dt}",
+            "fileName": "catalog.tsv",
+            "column": [
+              {
+                "name": "id",
+                "type": "STRING"
+              },
+              {
+                "name": "cat_key",
+                "type": "STRING"
+              },
+              {
+                "name": "name",
+                "type": "STRING"
+              },
+              {
+                "name": "emoji",
+                "type": "STRING"
+              },
+              {
+                "name": "status",
+                "type": "STRING"
+              }
+            ],
+            "writeMode": "truncate",
+            "fieldDelimiter": "\t",
+            "compress": "",
+            "nullFormat": "\\N"
+          }
+        }
+      }
+    ]
+  }
+}

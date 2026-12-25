@@ -1,0 +1,12 @@
+# 锁版本，保证本地与发布沙箱行为一致
+fastapi==0.166.0
+uvicorn==0.56.0
+websockets==15.0.1     # uvicorn 的 WS 实现；缺失时 /api/ws 握手一律 404
+starlette==1.10.0
+pydantic==2.14.4
+python-multipart==0.0.34
+python-dotenv==1.2.4
+requests==2.34.2
+PyMySQL==1.1.1         # 业务库与数仓统一走 MySQL，必装
+Pillow==11.3.0         # 上传图压缩与缩略图；缺失时自动降级为原图落盘
+paramiko==3.5.1        # 「数仓页 → 按钮触发远端装载」走 SSH

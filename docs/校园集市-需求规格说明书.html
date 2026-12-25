@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>校园集市 · 需求规格说明书 V2.0（已修正版）</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #1f2937;
+      line-height: 1.62;
+      font-size: 10pt;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      background: #fff;
+    }
+    .cover {
+      border: 2px solid #076653;
+      border-radius: 10px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #f0f9f6 0%, #ffffff 100%);
+      page-break-after: always;
+    }
+    .cover-tag {
+      display: inline-block;
+      background: #076653;
+      color: #fff;
+      font-size: 9pt;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .cover h1 {
+      font-size: 26pt;
+      color: #076653;
+      margin: 6px 0 8px;
+      border: none;
+      padding: 0;
+    }
+    .cover .subtitle {
+      font-size: 12pt;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 15.5pt;
+      color: #076653;
+      border-bottom: 2px solid #076653;
+      padding-bottom: 4px;
+      margin: 22px 0 10px;
+    }
+    h2 {
+      font-size: 12pt;
+      color: #0f4c3a;
+      margin: 14px 0 6px;
+    }
+    p { margin: 5px 0; }
+    ul { margin: 5px 0 8px 20px; padding: 0; }
+    li { margin: 2px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px;
+      font-size: 9.2pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e6f4ef;
+      color: #0f4c3a;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f4c3a;
+    }
+    .tip {
+      border-left: 4px solid #076653;
+      background: #f0f9f6;
+      padding: 8px 12px;
+      margin: 8px 0 12px;
+      font-size: 9.2pt;
+      border-radius: 0 4px 4px 0;
+    }
+    .meta-caption {
+      font-size: 9pt;
+      color: #475569;
+      font-weight: 600;
+      margin: 8px 0 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-tag">数据仓库课程设计答辩交付文档 · 已按源码校对修正</div>
+  <p style="color:#374151;margin:0;">校园集市 · 校园二手物品撮合平台与离线数仓</p>
+  <h1>需求规格说明书</h1>
+  <div class="subtitle">Software Requirements Specification　功能 × 数据 × 非功能 × 验收</div>
+  <table>
+    <tr><th style="width:28%;">项目</th><th>内容</th></tr>
+    <tr><td>文档编号</td><td>CM-SRS-001</td></tr>
+    <tr><td>文档版本</td><td>V2.0（按 v19.6 源码重制并校对修正）</td></tr>
+    <tr><td>编写日期</td><td>2026-12-21</td></tr>
+    <tr><td>适用系统</td><td>校园集市业务平台 v19.6（FastAPI + Vue 3 零构建 + MySQL + Hive 离线数仓）</td></tr>
+    <tr><td>配套文档</td><td>《校园集市-用户手册》（CM-UM-001）、《校园集市-答辩汇报-v19.6-已修正.pptx》</td></tr>
+    <tr><td>项目成员</td><td>戴柯宇（项目经理）、金成炜（前端）、潜洪冰（后端 &amp; 数仓）</td></tr>
+  </table>
+</div>
+
+<h1>修订记录</h1>
+<table>
+  <tr><th style="width:22%;">版本 / 日期</th><th>修订说明</th><th style="width:24%;">编写 / 评审</th></tr>
+  <tr><td>V2.0　2026-12-21</td><td>按 v19.6 源码重制：单端口架构、17 路由模块 84 接口、五层 70 表、26 回流作业、PBKDF2 安全、143 项回归与性能实测；并修正 <code>/api/trust/sellers</code>、移除虚构的 <code>/api/stats/funnel</code>、更正 <code>import map</code> 描述、区分 Hive 五库与 MySQL 回流库、明确大屏 HTTP 503、修正表 6-1 排版与单位错误。</td><td>戴柯宇 / 金成炜 / 潜洪冰</td></tr>
+</table>
+
+<h1>1 引言</h1>
+<h2>1.1 编写目的</h2>
+<p>本文档描述校园集市业务平台 v19.6 的功能需求、业务规则、数据需求、非功能需求与验收标准，作为设计、开发、测试与答辩验收的共同依据。文档中的数字与口径均从项目源码与随包数据核对得出。</p>
+
+<h2>1.2 项目背景</h2>
+<p>校园集市是面向高校学生的校园二手物品撮合平台，支持发布、检索、收藏、留言、下单、聊天等完整交易流程。项目同时建设离线数仓：将业务库与埋点日志采集到 HDFS，经 Hive 五层加工出分析结果，回流 MySQL 后反哺首页热榜、卖家信任标识与统计大屏，形成“业务产生数据 → 数据反哺业务”的闭环。</p>
+
+<h2>1.3 适用范围</h2>
+<ul>
+  <li><strong>业务平台</strong>：游客、买家、卖家、管理员四类角色的前台与后台功能。</li>
+  <li><strong>数据链路</strong>：DataX 全量 + Maxwell 增量+ Flume 埋点 + run_all.sh 串跑调度。</li>
+  <li><strong>离线数仓</strong>：ODS / DIM / DWD / DWS / ADS 五层 70 张表、数据质量校验与 26 个回流作业。</li>
+</ul>
+
+<h2>1.4 术语与缩略语</h2>
+<div class="meta-caption">表 1-1 术语与缩略语</div>
+<table>
+  <tr><th style="width:28%;">术语</th><th>含义</th></tr>
+  <tr><td>ODS / DIM / DWD / DWS / ADS</td><td>数仓分层：原始层 / 维度层 / 明细层 / 汇总层 / 应用层</td></tr>
+  <tr><td>DataX</td><td>异构数据源离线同步工具，用于全量入湖与结果回流</td></tr>
+  <tr><td>Maxwell</td><td>MySQL binlog 增量采集工具，写入 Kafka 后由 Flume 落 ODS</td></tr>
+  <tr><td>Flume</td><td>日志采集框架，Taildir → Kafka → HDFS 三段式埋点链路</td></tr>
+  <tr><td>Hive / MR local</td><td>数据仓库与本地 MapReduce 执行引擎</td></tr>
+  <tr><td>ADS</td><td>Application Data Service，应用层结果表</td></tr>
+  <tr><td>PBKDF2</td><td>口令派生算法，PBKDF2-SHA256 加盐存储</td></tr>
+  <tr><td>Session Cookie</td><td>服务端会话与浏览器凭证，登录后有效期 24 小时</td></tr>
+  <tr><td><code>power</code></td><td>权限等级字段，<code>10</code>=普通用户，<code>90</code>=管理员</td></tr>
+</table>
+
+<h2>1.5 参考资料</h2>
+<div class="meta-caption">表 1-2 参考资料清单</div>
+<table>
+  <tr><th style="width:40%;">资料</th><th>说明</th></tr>
+  <tr><td><code>campus-market-backend/README.md</code></td><td>后端接口、启动、演示账号与数据基线</td></tr>
+  <tr><td><code>bigdata/README.md</code></td><td>采集链路、数仓分层、调度与组件版本</td></tr>
+  <tr><td><code>db/business.sql</code>、<code>db/business_data.sql.gz</code>、<code>db/dw_ddl.sql</code></td><td>业务库结构、压缩数据备份与数仓回流表结构</td></tr>
+  <tr><td><code>campus-market-backend/data/dw_overview.json</code></td><td>五层 70 表行数与可用状态（<code>dt=2026-12-16</code>）</td></tr>
+  <tr><td><code>campus-market-backend/test_full.py</code></td><td>143 项接口回归测试脚本</td></tr>
+</table>
+
+<h1>2 项目概述</h1>
+<h2>2.1 系统定位与目标</h2>
+<ul>
+  <li>完整可演示的交易流程：发布、审核、检索、收藏、留言、下单、聊天、成交。</li>
+  <li>前后端同源单端口部署，零构建前端，降低运行门槛。</li>
+  <li>可信的数据链路：采集 → 加工 → 质检 → 回流 → 反哺，指标可对账、可追溯。</li>
+  <li>安全的账号体系：PBKDF2 口令、服务端会话、登录限流、冻结拦截、权限分级。</li>
+</ul>
+
+<h2>2.2 系统总体架构</h2>
+<div class="meta-caption">表 2-1 系统四段架构</div>
+<table>
+  <tr><th style="width:16%;">段</th><th style="width:42%;">技术载体</th><th>职责</th></tr>
+  <tr><td>业务平台</td><td>Vue 3（零构建）+ Element Plus + ECharts 5.6.0；FastAPI + MySQL</td><td>前台交互、后台管理、接口与业务数据</td></tr>
+  <tr><td>采集层</td><td>DataX 3.0 + Maxwell 1.48.0 + Flume 1.10 + Kafka 3.0.0</td><td>全量、增量、埋点日志进入 HDFS</td></tr>
+  <tr><td>离线数仓</td><td>Hadoop 3.3.6 + Hive 3.1.3（MR local）+ DolphinScheduler 2.0.5</td><td>ODS / DIM / DWD / DWS / ADS 五层加工与质检</td></tr>
+  <tr><td>回流反哺</td><td>DataX 26 作业 + <code>9b_pull_hive_ads.py</code> + 前台接口</td><td>ADS 回流 MySQL，反哺热榜、信任与大屏</td></tr>
+</table>
+
+<h2>2.3 用户角色与权限</h2>
+<div class="meta-caption">表 2-2 角色、能力与边界</div>
+<table>
+  <tr><th style="width:22%;">角色</th><th style="width:40%;">能力</th><th>边界</th></tr>
+  <tr><td>游客</td><td>浏览、搜索、查看详情与公告</td><td>收藏 / 留言 / 下单 / 聊天需登录</td></tr>
+  <tr><td>买家（<code>power=10</code>）</td><td>收藏、留言、下单、聊天、个人中心</td><td>不可进入后台</td></tr>
+  <tr><td>卖家（<code>power=10</code>）</td><td>发布、编辑上下架、回复留言、卖出订单</td><td>不可审核他人商品</td></tr>
+  <tr><td>管理员（<code>power≥90</code>）</td><td>审核、商品/用户/公告管理、统计大屏、数仓（含质检）</td><td>后台写接口与画像类接口仅管理员可用</td></tr>
+</table>
+
+<h2>2.4 运行环境</h2>
+<div class="meta-caption">表 2-3 业务平台运行环境（本机）</div>
+<table>
+  <tr><th style="width:24%;">项</th><th>要求</th></tr>
+  <tr><td>操作系统</td><td>Windows 10 / 11</td></tr>
+  <tr><td>Python</td><td>3.13（虚拟环境 <code>.venv</code>），依赖见 <code>requirements.txt</code></td></tr>
+  <tr><td>数据库</td><td>MySQL 8.0.28，端口 3306，默认 <code>root / 123456</code></td></tr>
+  <tr><td>浏览器</td><td>Chrome / Edge 等现代浏览器（前端通过本地 <code>&lt;script src="vendor/..."&gt;</code> 引入依赖，无需 <code>import map</code>）</td></tr>
+  <tr><td>端口</td><td><code>8099</code>（前后端同源）；可用 <code>PORT</code> 环境变量覆盖</td></tr>
+</table>
+
+<div class="meta-caption">表 2-4 离线数仓运行环境（虚拟机）</div>
+<table>
+  <tr><th style="width:24%;">项</th><th>要求</th></tr>
+  <tr><td>节点</td><td><code>hadoop102</code> / <code>hadoop103</code> / <code>hadoop104</code></td></tr>
+  <tr><td>组件版本</td><td>Hadoop 3.3.6、Hive 3.1.3（MR local）、JDK 8（Maxwell 侧单独用 OpenJDK 11）、Flume 1.10、Kafka 3.0.0、DataX 3.0、Maxwell 1.48.0、DolphinScheduler 2.0.5</td></tr>
+  <tr><td>调度</td><td>run_all.sh 串跑；Web 端 21 个任务按层执行（dw_tasks.json）</td></tr>
+  <tr><td>执行引擎</td><td>Hive MR local，全链路约 11 分钟</td></tr>
+</table>
+
+<h2>2.5 约束与假设</h2>
+<div class="meta-caption">表 2-5 约束、假设及其影响</div>
+<table>
+  <tr><th style="width:44%;">约束 / 假设</th><th>影响</th></tr>
+  <tr><td>数仓与随包大库基线为 2,005 用户 / 12,930 商品 / 8,735 订单 / 157 退款 / 533,189 埋点</td><td>历史文档曾提及旧版小库（2,000 / 8,000 / 2,999），本版与 PPT、数仓概览统一采用大库基线</td></tr>
+  <tr><td>数仓运行在虚拟机，本机默认不跑批</td><td>缺回流数据时热榜返回空榜；统计大屏主表缺失返回 HTTP 503</td></tr>
+  <tr><td>Maxwell 增量经 09b/09c 并进 DWD 当日分区</td><td>增量表 <code>dwd_trade_order_inc</code> 由 09b 合并，无增量时跳过</td></tr>
+  <tr><td>零构建前端通过本地 <code>vendor/*.js</code> 全局加载</td><td>不依赖 CDN、Node/npm 构建或 ES Module <code>import map</code></td></tr>
+</table>
+
+<h1>3 功能需求</h1>
+<h2>3.1 功能结构总览</h2>
+<p>系统功能划分为 15 个功能域：前 13 个属于业务平台，后 2 个属于采集与离线数仓。后端共 <strong>17 个路由模块</strong>、<strong>84 个 HTTP 路由装饰器</strong>与 <strong>1 个 WebSocket 端点</strong>（<code>/api/ws</code>）。</p>
+<div class="meta-caption">表 3-1 功能域总览</div>
+<table>
+  <tr><th style="width:6%;">#</th><th style="width:24%;">功能域</th><th style="width:20%;">需求编号段</th><th style="width:32%;">后端模块 / 载体</th><th>主责</th></tr>
+  <tr><td>1</td><td>用户与会话</td><td>FR-USER-01~07</td><td><code>auth.py</code></td><td>潜洪冰</td></tr>
+  <tr><td>2</td><td>商品发布与维护</td><td>FR-ITEM-01~06</td><td><code>items.py</code></td><td>潜洪冰 / 金成炜</td></tr>
+  <tr><td>3</td><td>商品审核</td><td>FR-AUD-01~03</td><td><code>items.py</code> (audit)</td><td>潜洪冰</td></tr>
+  <tr><td>4</td><td>检索、浏览与热榜</td><td>FR-BRW-01~06</td><td><code>items.py</code>、<code>meta.py</code>、<code>hot.py</code></td><td>金成炜</td></tr>
+  <tr><td>5</td><td>收藏与浏览历史</td><td>FR-FAV-01~05</td><td><code>favorites.py</code>、<code>history.py</code></td><td>金成炜</td></tr>
+  <tr><td>6</td><td>留言与回复</td><td>FR-CMT-01~04</td><td><code>comments.py</code></td><td>金成炜 / 潜洪冰</td></tr>
+  <tr><td>7</td><td>订单与交易</td><td>FR-ORD-01~07</td><td><code>orders.py</code></td><td>潜洪冰</td></tr>
+  <tr><td>8</td><td>即时聊天</td><td>FR-CHT-01~04</td><td><code>chats.py</code>、<code>main.py</code> (<code>/api/ws</code>)</td><td>金成炜 / 潜洪冰</td></tr>
+  <tr><td>9</td><td>AI 描述生成</td><td>FR-AI-01~02</td><td><code>ai.py</code></td><td>潜洪冰</td></tr>
+  <tr><td>10</td><td>公告</td><td>FR-ANN-01~02</td><td><code>announces.py</code></td><td>金成炜</td></tr>
+  <tr><td>11</td><td>数据统计与运营大屏</td><td>FR-STA-01~04</td><td><code>stats.py</code>、<code>hive.py</code></td><td>金成炜 / 潜洪冰</td></tr>
+  <tr><td>12</td><td>后台管理</td><td>FR-ADM-01~03</td><td><code>admin.py</code>、<code>announces.py</code></td><td>潜洪冰</td></tr>
+  <tr><td>13</td><td>数据反哺</td><td>FR-FEED-01~02</td><td><code>hot.py</code>、<code>stats.py</code></td><td>潜洪冰</td></tr>
+  <tr><td>14</td><td>数据采集链路</td><td>FR-SYN-01~03</td><td><code>bigdata/etl/</code>、<code>bigdata/datax/</code></td><td>潜洪冰</td></tr>
+  <tr><td>15</td><td>离线数仓</td><td>FR-DW-01~05</td><td><code>bigdata/sql/</code>、<code>bigdata/etl/</code></td><td>潜洪冰</td></tr>
+</table>
+
+<h2>3.2 用户与会话（FR-USER）</h2>
+<div class="meta-caption">表 3-2 用户与会话需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-USER-01</td><td>支持手机号注册：11 位手机号、口令 ≥ 6 位，可填昵称 / 学院 / 校区 / QQ；重复手机号拒绝。</td><td>高</td><td>注册成功即自动登录；新用户 <code>power=10</code>、<code>status=active</code>；重复手机号提示直接登录</td></tr>
+  <tr><td>FR-USER-02</td><td>手机号 + 口令登录；未注册、口令错误、冻结分别提示。</td><td>高</td><td>正确凭证登录并提示保持 24 小时；冻结账号提示被冻结；错误口令提示不正确</td></tr>
+  <tr><td>FR-USER-03</td><td>退出登录：删除服务端会话与浏览器 Cookie。</td><td>高</td><td>退出后 <code>/api/auth/me</code> 返回 <code>user:null</code>，原 Cookie 失效</td></tr>
+  <tr><td>FR-USER-04</td><td>当前身份查询：返回用户信息、是否管理员、会话剩余时长。</td><td>高</td><td>游客返回 <code>user:null</code>；<code>isAdmin</code> 在 <code>power≥90</code> 时为真</td></tr>
+  <tr><td>FR-USER-05</td><td>修改个人资料（昵称、学院、校区、QQ、头像色），仅本人可改。</td><td>中</td><td>修改后重新拉取生效；未登录返回 401</td></tr>
+  <tr><td>FR-USER-06</td><td>修改口令：校验原口令，新口令 ≥ 6 位。</td><td>中</td><td>原口令错误拒绝且不改动；成功后新口令可登录</td></tr>
+  <tr><td>FR-USER-07</td><td>会话规则：服务端 <code>t_shop_session</code> + <code>cm_session</code> Cookie，有效期 24 小时；老 MD5 口令登录自动升级 PBKDF2。</td><td>高</td><td>Cookie 带 <code>HttpOnly</code>、<code>SameSite=Lax</code>；过期返回 401；同一账号仅保留最新会话</td></tr>
+</table>
+
+<h2>3.3 商品发布与维护（FR-ITEM）</h2>
+<div class="meta-caption">表 3-3 商品发布与维护需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-ITEM-01</td><td>登录用户发布商品，必填标题、描述、价格，选择分类 / 成色 / 校区并上传图片。</td><td>高</td><td>发布后 <code>audit_status=pending</code>、<code>shelf=on</code>、<code>trade_status=available</code>；未登录返回 401</td></tr>
+  <tr><td>FR-ITEM-02</td><td>图片上传：单张 ≤ 10MB，限 jpg/png/gif/webp 等，每件最多 5 张。</td><td>高</td><td>超限与非图片被拒；返回地址可在浏览器打开</td></tr>
+  <tr><td>FR-ITEM-03</td><td>发布者编辑自己的商品信息。</td><td>高</td><td>编辑后详情与列表显示新内容；非发布者且非管理员不可编辑</td></tr>
+  <tr><td>FR-ITEM-04</td><td>发布者上架 / 下架；预订中或已售出不允许下架。</td><td>高</td><td>下架后从首页消失；预订中 / 已售出下架返回明确提示</td></tr>
+  <tr><td>FR-ITEM-05</td><td>查看“我的发布”列表，含审核状态与意见。</td><td>中</td><td>列表数量与数据库一致；被拒商品可见原因</td></tr>
+  <tr><td>FR-ITEM-06</td><td>游客可查看商品详情：图集、描述、卖家、留言、收藏数、相似推荐。</td><td>高</td><td>详情正常渲染；不存在返回 404；每次访问计入浏览量</td></tr>
+</table>
+
+<h2>3.4 商品审核（FR-AUD）</h2>
+<div class="meta-caption">表 3-4 商品审核需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-AUD-01</td><td>管理员查看待审核 / 已通过 / 已拒绝商品列表。</td><td>高</td><td>普通用户访问返回 403；未登录返回 401</td></tr>
+  <tr><td>FR-AUD-02</td><td>管理员审核通过，商品进入首页与检索。</td><td>高</td><td>通过后前台可见；审核操作幂等</td></tr>
+  <tr><td>FR-AUD-03</td><td>管理员拒绝并填写原因（默认“内容不符合平台规范”）。</td><td>中</td><td>状态为 <code>rejected</code>，卖家可见原因；被拒商品不在首页</td></tr>
+</table>
+
+<h2>3.5 检索、浏览与热榜（FR-BRW）</h2>
+<div class="meta-caption">表 3-5 检索、浏览与热榜需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-BRW-01</td><td>首页展示已审核、在售、已上架商品，支持关键词检索。</td><td>高</td><td>游客可浏览；结果只含合格状态商品</td></tr>
+  <tr><td>FR-BRW-02</td><td>按分类筛选（闲置数码、校园代步、电器日用、图书教材、美妆衣物、运动棋牌、票券小物）。</td><td>高</td><td><code>/api/categories</code> 返回 7 类及在售数量</td></tr>
+  <tr><td>FR-BRW-03</td><td>按成色（全新 / 几乎全新 / 九成新 / 八成新 / 六成新）与校区筛选。</td><td>中</td><td>条件可组合；无结果给空态</td></tr>
+  <tr><td>FR-BRW-04</td><td>按价格区间与排序筛选。</td><td>中</td><td>参数同时生效；非法参数不致崩溃</td></tr>
+  <tr><td>FR-BRW-05</td><td>列表分页，每页 8 条。</td><td>高</td><td>翻页不重复不丢项；越界页返回空列表</td></tr>
+  <tr><td>FR-BRW-06</td><td>详情展示相似推荐（默认 4 条）；首页展示分类热榜（数仓反哺）。</td><td>中</td><td>推荐不含当前商品；热榜缺失时返回空榜</td></tr>
+</table>
+
+<h2>3.6 收藏与浏览历史（FR-FAV）</h2>
+<div class="meta-caption">表 3-6 收藏与浏览历史需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-FAV-01</td><td>登录用户收藏 / 取消收藏商品。</td><td>高</td><td>收藏状态可切换；未登录返回 401</td></tr>
+  <tr><td>FR-FAV-02</td><td>查看收藏列表。</td><td>中</td><td>列表与数据库一致</td></tr>
+  <tr><td>FR-FAV-03</td><td>浏览商品时记录浏览历史。</td><td>中</td><td>历史按时间倒序；游客不记录</td></tr>
+  <tr><td>FR-FAV-04</td><td>查看浏览历史列表。</td><td>中</td><td>重复浏览合并或按时间排布一致</td></tr>
+  <tr><td>FR-FAV-05</td><td>删除单条或清空浏览历史。</td><td>低</td><td>删除后列表同步更新</td></tr>
+</table>
+
+<h2>3.7 留言与回复（FR-CMT）</h2>
+<div class="meta-caption">表 3-7 留言与回复需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-CMT-01</td><td>登录用户对商品留言。</td><td>高</td><td>留言后详情可见；未登录返回 401</td></tr>
+  <tr><td>FR-CMT-02</td><td>卖家回复留言。</td><td>中</td><td>回复按时间顺序展示</td></tr>
+  <tr><td>FR-CMT-03</td><td>查看商品留言列表。</td><td>中</td><td>游客可读；数量与库一致</td></tr>
+  <tr><td>FR-CMT-04</td><td>留言需通过内容基本校验。</td><td>低</td><td>空留言被拒</td></tr>
+</table>
+
+<h2>3.8 订单与交易（FR-ORD）</h2>
+<div class="meta-caption">表 3-8 订单与交易需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-ORD-01</td><td>买家对在售商品下单，填写收货信息。</td><td>高</td><td>订单生成状态为待支付；库存 / 状态校验生效</td></tr>
+  <tr><td>FR-ORD-02</td><td>支付推进订单至已支付。</td><td>高</td><td>状态流转符合状态机；非法流转被拒</td></tr>
+  <tr><td>FR-ORD-03</td><td>成交推进至 <code>done</code>，计入成交统计。</td><td>高</td><td>仅 <code>done</code> 计入成交金额与订单数</td></tr>
+  <tr><td>FR-ORD-04</td><td>买家取消订单。</td><td>中</td><td>仅允许状态下取消；取消后不计成交</td></tr>
+  <tr><td>FR-ORD-05</td><td>买家查看我买到的订单。</td><td>高</td><td>列表按时间倒序，状态准确</td></tr>
+  <tr><td>FR-ORD-06</td><td>卖家查看我卖出的订单。</td><td>高</td><td>卖家仅见自己的订单</td></tr>
+  <tr><td>FR-ORD-07</td><td>数仓装载租约并发互斥（<code>t_shop_dw_run</code>）。</td><td>中</td><td>两线程同时抢恰好一个成功，被拒方拿到占用者快照</td></tr>
+</table>
+
+<h2>3.9 即时聊天（FR-CHT）</h2>
+<div class="meta-caption">表 3-9 即时聊天需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-CHT-01</td><td>买家与卖家基于商品发起聊天。</td><td>高</td><td>会话按双方 + 商品唯一</td></tr>
+  <tr><td>FR-CHT-02</td><td>消息通过 WebSocket <code>/api/ws</code> 实时推送。</td><td>高</td><td>未登录连接返回 4401 关闭</td></tr>
+  <tr><td>FR-CHT-03</td><td>查看会话列表与历史消息。</td><td>中</td><td>消息按时间顺序；未读角标准确</td></tr>
+  <tr><td>FR-CHT-04</td><td>发送消息落库。</td><td>中</td><td>发送后对方可收到；断线重连可见历史</td></tr>
+</table>
+
+<h2>3.10 AI 描述生成（FR-AI）</h2>
+<div class="meta-caption">表 3-10 AI 描述生成需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-AI-01</td><td>卖家在发布页点“AI 一键生成描述”，按标题 / 分类生成文案。</td><td>中</td><td>生成内容写入描述框；空标题给出提示</td></tr>
+  <tr><td>FR-AI-02</td><td>生成失败时降级为模板文案。</td><td>低</td><td>不阻塞发布流程</td></tr>
+</table>
+
+<h2>3.11 公告（FR-ANN）</h2>
+<div class="meta-caption">表 3-11 公告需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-ANN-01</td><td>管理员发布 / 编辑 / 删除公告。</td><td>中</td><td>前台按发布时间倒序展示</td></tr>
+  <tr><td>FR-ANN-02</td><td>游客查看公告标题与正文。</td><td>中</td><td>正文完整可见</td></tr>
+</table>
+
+<h2>3.12 数据统计与运营大屏（FR-STA）</h2>
+<div class="meta-caption">表 3-12 数据统计与运营大屏需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-STA-01</td><td>数据统计页提供 8 个 KPI 与 4 个分析面板。</td><td>高</td><td>主指标口径与 ADS 表一致；缺回流主表时 <code>/api/stats/dashboard</code> 返回 <strong>HTTP 503</strong></td></tr>
+  <tr><td>FR-STA-02</td><td>运营大屏提供 6 个 KPI 与 9 张图。</td><td>高</td><td>图表正常渲染；<code>GET /api/stats/dashboard</code> 需 <code>power≥90</code></td></tr>
+  <tr><td>FR-STA-03</td><td>转化漏斗四步：浏览商品 → 提交订单 → 完成支付 → 交易成交（近 30 日、按用户去重）。</td><td>中</td><td>漏斗逐级收敛；口径来自 <code>ads_funnel</code>，由 <code>/api/stats/dashboard</code> 聚合返回</td></tr>
+  <tr><td>FR-STA-04</td><td>专题分析：留存 cohort、30 日复购（月度曲线读 <code>ads_user_repurchase_monthly</code>）、退款、商品周转 / 收藏转化、流量专题。</td><td>中</td><td>主表读取 <code>ads_*</code>；缺主表返回 <strong>HTTP 503</strong>，其余子表缺失时对应字段为空数组/默认值</td></tr>
+</table>
+
+<h2>3.13 后台管理（FR-ADM）</h2>
+<div class="meta-caption">表 3-13 后台管理需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-ADM-01</td><td>管理员查看用户列表、调整 <code>power</code>、冻结 / 解冻。</td><td>高</td><td>后台写接口要求管理员；不能降级最后一个管理员</td></tr>
+  <tr><td>FR-ADM-02</td><td>管理员管理商品与公告。</td><td>高</td><td>审核 / 编辑操作幂等</td></tr>
+  <tr><td>FR-ADM-03</td><td>管理员在「数仓」页查看分层表与质检结果（共 8 个后台页签，无独立「质检」一级页签）。</td><td>中</td><td>展示五层 70 表行数与规则通过情况</td></tr>
+</table>
+
+<h2>3.14 数据反哺（FR-FEED）</h2>
+<div class="meta-caption">表 3-14 数据反哺需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-FEED-01</td><td>首页热榜读取 <code>ads_goods_category</code> 与 <code>ads_seller_rank</code>，缓存 60 秒。</td><td>中</td><td><code>GET /api/hot/board</code> 正常返回；回流缺失时返回空榜</td></tr>
+  <tr><td>FR-FEED-02</td><td>卖家信任标识实时查询 <code>done</code> 订单数与在校身份，最多 60 个 ID。</td><td>中</td><td><code>GET /api/trust/sellers</code> 返回 <code>sold / college / campus / verified</code></td></tr>
+</table>
+
+<h2>3.15 数据采集链路（FR-SYN）</h2>
+<div class="meta-caption">表 3-15 数据采集链路需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-SYN-01</td><td>DataX 每日全量同步商品、类目 2 张维度表到 HDFS；首日基线另有一次 7 张表全量导入（<code>00_ods_bootstrap.sql</code>）。</td><td>高</td><td>2/8 完成且产物校验通过；增量表首日 <code>bootstrap-insert</code> 齐全</td></tr>
+  <tr><td>FR-SYN-02</td><td>Maxwell 增量（binlog → Kafka → Flume → ODS），无增量分区时跳过合并。</td><td>中</td><td>3/9 固定解析；无增量则跳过合并</td></tr>
+  <tr><td>FR-SYN-03</td><td>Flume 三段式埋点（Taildir → Kafka → HDFS），30 天滚动窗口。</td><td>高</td><td><code>page.log / start.log</code> 入 HDFS，按天 gzip 分区</td></tr>
+</table>
+
+<h2>3.16 离线数仓（FR-DW）</h2>
+<div class="meta-caption">表 3-16 离线数仓需求</div>
+<table>
+  <tr><th style="width:16%;">编号</th><th>需求描述</th><th style="width:8%;">优先级</th><th style="width:34%;">验收标准</th></tr>
+  <tr><td>FR-DW-01</td><td>Hive 五层 ODS / DIM / DWD / DWS / ADS 共 70 张表（10 / 5 / 14 / 12 / 29）。</td><td>高</td><td>70/70 可读；分层行数与 <code>dw_overview.json</code> 一致</td></tr>
+  <tr><td>FR-DW-02</td><td><code>run_all.sh</code> 八步串行；Web 端 21 个任务按层执行（<code>dw_tasks.json</code>）。</td><td>高</td><td>八步顺序执行；5/8 大屏 ADS 早于 6/8 质检</td></tr>
+  <tr><td>FR-DW-03</td><td>表级 12 条 <code>R07–R18</code>（含 7 条跨层一致性校验）+ 日级 4 条 × 30 天质检。</td><td>高</td><td><code>FAIL</code> 阻断导出，<code>WARN</code> 点名不阻断；无数据判 <code>WARN</code></td></tr>
+  <tr><td>FR-DW-04</td><td>ADS 零直连 ODS。</td><td>高</td><td><code>check_release.sh</code> 第 13 项扫描通过</td></tr>
+  <tr><td>FR-DW-05</td><td>DataX 26 作业回流到 MySQL <code>campus_market_dw</code>，<code>9b_pull_hive_ads.py</code> 拉回本机。</td><td>高</td><td>24 ADS + 2 质检表全部回流；行数可比对</td></tr>
+</table>
+
+<h1>4 业务规则与数据口径</h1>
+<h2>4.1 商品三维度状态模型</h2>
+<div class="meta-caption">表 4-1 商品三维度状态</div>
+<table>
+  <tr><th style="width:20%;">维度</th><th style="width:38%;">取值</th><th>说明</th></tr>
+  <tr><td>审核状态</td><td><code>pending / approved / rejected</code></td><td>待审核 / 已通过 / 已拒绝</td></tr>
+  <tr><td>上下架</td><td><code>on / off</code></td><td>上架 / 下架</td></tr>
+  <tr><td>交易状态</td><td><code>available / reserved / sold</code></td><td>在售 / 已预订 / 已售出</td></tr>
+</table>
+
+<h2>4.2 订单状态机</h2>
+<div class="meta-caption">表 4-2 订单状态与流转</div>
+<table>
+  <tr><th style="width:24%;">状态</th><th style="width:36%;">含义</th><th>后继</th></tr>
+  <tr><td>待支付</td><td>订单已创建</td><td>已支付 / 已取消</td></tr>
+  <tr><td>已支付</td><td>付款完成</td><td>已完成</td></tr>
+  <tr><td>已完成（<code>done</code>）</td><td>交易成交</td><td>终态</td></tr>
+  <tr><td>已取消</td><td>订单关闭</td><td>终态</td></tr>
+</table>
+<div class="meta-caption">表 4-3 非法流转的拒绝规则</div>
+<table>
+  <tr><th style="width:38%;">场景</th><th>处理</th></tr>
+  <tr><td>已取消订单尝试支付</td><td>拒绝并返回状态冲突</td></tr>
+  <tr><td>已完成订单再次成交</td><td>幂等返回，不重复计数</td></tr>
+</table>
+
+<h2>4.3 权限与拒绝规则</h2>
+<div class="meta-caption">表 4-4 典型越权场景的期望响应</div>
+<table>
+  <tr><th style="width:44%;">场景</th><th>期望响应</th></tr>
+  <tr><td>游客访问受保护接口</td><td>401 未登录</td></tr>
+  <tr><td>普通用户访问后台写接口</td><td>403 无权限</td></tr>
+  <tr><td>普通用户访问 <code>/api/stats/dashboard</code></td><td>403（需 <code>power≥90</code>）</td></tr>
+  <tr><td>冻结账号登录</td><td>拒绝并提示已冻结</td></tr>
+</table>
+
+<h2>4.4 指标与数据口径</h2>
+<div class="meta-caption">表 4-5 核心指标口径（统计日 <code>2026-12-16</code>）</div>
+<table>
+  <tr><th style="width:30%;">指标</th><th>口径 / 来源</th></tr>
+  <tr><td>数仓总表数</td><td>70 张（ODS 10 / DIM 5 / DWD 14 / DWS 12 / ADS 29）</td></tr>
+  <tr><td>数仓总行数</td><td>514,907（115,831 + 57,943 + 306,378 + 32,018 + 2,737）</td></tr>
+  <tr><td>回流作业</td><td>26 个（24 ADS + 2 质检）</td></tr>
+  <tr><td>回归测试</td><td>143 项通过 / 0 失败 / 1 项按需跳过（未设 CAMPUS_VM_HOST 时跳过与 Hive 的逐值比对）</td></tr>
+  <tr><td>30 日流量（大库基线）</td><td>PV 52,505、UV 1,877、会话 25,781、跳出率 37.18%、2.04 页/会话</td></tr>
+  <tr><td>大库业务数据基线</td><td>2,005 用户 / 12,930 商品 / 8,735 订单 / 157 退款 / 533,189 埋点（注：旧版小库基线 2,000 / 8,000 / 2,999 仅作历史说明）</td></tr>
+</table>
+
+<h1>5 数据需求</h1>
+<h2>5.1 业务库数据（<code>campus_market</code>）</h2>
+<div class="meta-caption">表 5-1 业务库主要表</div>
+<table>
+  <tr><th style="width:38%;">表</th><th>用途</th></tr>
+  <tr><td><code>t_shop_user / t_shop_session</code></td><td>用户与会话</td></tr>
+  <tr><td><code>t_shop_goods / t_shop_catelog</code></td><td>商品与分类</td></tr>
+  <tr><td><code>t_shop_order</code></td><td>订单与交易</td></tr>
+  <tr><td><code>t_shop_favorite / t_shop_comment / t_shop_history</code></td><td>收藏、留言、浏览历史</td></tr>
+  <tr><td><code>t_shop_conversation / t_shop_message</code></td><td>会话与消息</td></tr>
+  <tr><td><code>t_shop_announce</code></td><td>公告</td></tr>
+  <tr><td><code>t_shop_event</code></td><td>埋点事件（流量数据源）</td></tr>
+</table>
+
+<h2>5.2 Hive 数仓表清单（<code>campus_ods / dim / dwd / dws / ads</code> 五库，70 张）</h2>
+<div class="tip"><strong>说明</strong>：70 张表位于 Hive 五个分层库中；MySQL <code>campus_market_dw</code> 仅存放回流后的 26 张 <code>ads_*</code> 报表表。</div>
+<div class="meta-caption">表 5-2 数仓五层表数与行数</div>
+<table>
+  <tr><th>层</th><th>Hive 库</th><th>表数</th><th>行数</th><th>可用</th></tr>
+  <tr><td>ODS</td><td><code>campus_ods</code></td><td>10</td><td>115,831</td><td>10/10</td></tr>
+  <tr><td>DIM</td><td><code>campus_dim</code></td><td>5</td><td>57,943</td><td>5/5</td></tr>
+  <tr><td>DWD</td><td><code>campus_dwd</code></td><td>14</td><td>306,378</td><td>14/14</td></tr>
+  <tr><td>DWS</td><td><code>campus_dws</code></td><td>12</td><td>32,018</td><td>12/12</td></tr>
+  <tr><td>ADS</td><td><code>campus_ads</code></td><td>29</td><td>2,737</td><td>29/29</td></tr>
+  <tr><td><strong>合计</strong></td><td>—</td><td><strong>70</strong></td><td><strong>514,907</strong></td><td><strong>70/70</strong></td></tr>
+</table>
+
+<h2>5.3 回流表与基线</h2>
+<div class="meta-caption">表 5-3 回流表与基线</div>
+<table>
+  <tr><th style="width:30%;">项</th><th>数量 / 说明</th></tr>
+  <tr><td>回流作业（<code>campus_market_dw</code>）</td><td>26 个（24 ADS + 2 质检）</td></tr>
+  <tr><td>调度表</td><td>3 张（租约 / 任务 / 批次）</td></tr>
+  <tr><td><code>bigdata/sql</code> 脚本</td><td>29 份</td></tr>
+  <tr><td>大库基线</td><td>2,005 用户 / 12,930 商品 / 8,735 订单 / 157 退款 / 533,189 埋点</td></tr>
+</table>
+
+<h2>5.4 ADS 指标与业务场景映射</h2>
+<div class="meta-caption">表 5-4 ADS 表与业务场景</div>
+<table>
+  <tr><th style="width:26%;">场景</th><th>ADS 表 / 接口</th></tr>
+  <tr><td>首页分类热榜</td><td><code>ads_goods_category</code>、<code>ads_seller_rank</code> → <code>GET /api/hot/board</code></td></tr>
+  <tr><td>卖家信任标识</td><td>实时 <code>done</code> 订单数 + 在校身份 → <code>GET /api/trust/sellers</code></td></tr>
+  <tr><td>转化漏斗</td><td><code>ads_funnel</code> → <code>GET /api/stats/dashboard</code>（<code>stats.py</code> 单一聚合接口）</td></tr>
+  <tr><td>留存 / 复购 / 退款</td><td><code>ads_user_retention</code>、<code>ads_user_repurchase</code>（月度曲线读 <code>ads_user_repurchase_monthly</code>）、<code>ads_refund_*</code> → <code>/api/stats/dashboard</code></td></tr>
+  <tr><td>流量专题</td><td><code>ads_traffic_overview / channel / device / path / page_top</code> → <code>/api/hive/overview</code>、<code>/api/stats/dashboard</code></td></tr>
+  <tr><td>运营大屏</td><td><code>ads_trade_overview_ext</code>、<code>ads_campus_trade</code> 等 6 KPI + 9 图 → <code>/api/stats/dashboard</code></td></tr>
+  <tr><td>质检</td><td><code>ads_dq_rule_result</code>、<code>ads_dq_rule_daily</code> → <code>/api/dw/*</code></td></tr>
+</table>
+
+<h1>6 非功能需求</h1>
+<h2>6.1 性能与容量</h2>
+<div class="meta-caption">表 6-1 性能实测</div>
+<table>
+  <tr><th style="width:32%;">项</th><th>实测结果</th></tr>
+  <tr><td>连接池优化</td><td>50 次 <code>/api/stats/dashboard</code> 调用：<code>38.0ms → 22.8ms</code>，新建连接 <code>50 → 1</code></td></tr>
+  <tr><td>100 并发 QPS（连接池）</td><td><code>39 → 56</code>（优化前 → 连接池优化后）</td></tr>
+  <tr><td>4 worker（100 并发）</td><td>QPS <code>132</code> / P50 <code>642ms</code> / <code>0</code> 失败</td></tr>
+  <tr><td>1 worker（100 并发）</td><td><code>349/600</code> 请求超时（对比项）</td></tr>
+  <tr><td>全链路跑批</td><td>Hive MR local 约 11 分钟</td></tr>
+</table>
+
+<h2>6.2 安全需求</h2>
+<div class="meta-caption">表 6-2 安全需求</div>
+<table>
+  <tr><th style="width:24%;">项</th><th>要求</th></tr>
+  <tr><td>口令存储</td><td>PBKDF2-SHA256 加盐；老 MD5 登录自动升级</td></tr>
+  <tr><td>会话</td><td>服务端 Session Cookie，24 小时有效；<code>HttpOnly</code>、<code>SameSite=Lax</code></td></tr>
+  <tr><td>登录限流</td><td>连续失败达到阈值在时间窗内锁定</td></tr>
+  <tr><td>冻结拦截</td><td>冻结账号无法登录</td></tr>
+  <tr><td>权限分级</td><td>后台写接口需管理员；画像类接口需 <code>power≥90</code></td></tr>
+  <tr><td>越权防护</td><td>未登录 401、越权 403</td></tr>
+</table>
+
+<h2>6.3 可用性与兼容性</h2>
+<ul>
+  <li>前后端同源单端口，双击 <code>campus-market-backend/start-server.bat</code> 即可启动，降低部署门槛。</li>
+  <li>零构建前端，通过本地 <code>vendor/*.js</code> 加载 Vue 3 / Element Plus / ECharts。</li>
+  <li>移动端自适应，页面在手机浏览器下切换为单列布局。</li>
+  <li>回流数据缺失时：首页热榜 <code>/api/hot/board</code> 降级为空榜；统计大屏 <code>/api/stats/dashboard</code> 返回 <strong>HTTP 503</strong>（不回落业务库）。</li>
+</ul>
+
+<h2>6.4 可维护性</h2>
+<ul>
+  <li>后端 17 个路由模块按域拆分，职责清晰。</li>
+  <li>数仓分层 SQL 与调度脚本分离，便于逐层演示。</li>
+  <li>接口文档 <code>/docs</code> 在 <code>SHOW_DOCS=1</code> 时开放，便于联调。</li>
+</ul>
+
+<h2>6.5 可靠性与幂等</h2>
+<ul>
+  <li>审核、上下架、成交等操作幂等。</li>
+  <li>数仓装载租约并发互斥，防止重复跑批。</li>
+  <li>质检 <code>FAIL</code> 阻断导出，防止脏数据回流。</li>
+</ul>
+
+<h1>7 验证与验收</h1>
+<h2>7.1 验证方法</h2>
+<p>采用接口回归 + 数据对账 + 性能实测 + 文档核查相结合的方法。接口回归用 <code>campus-market-backend/test_full.py</code>；数据对账核对五层行数与回流表；性能实测记录并发 QPS 与时延。</p>
+<div class="meta-caption">表 7-1 验证结果汇总</div>
+<table>
+  <tr><th style="width:28%;">验证项</th><th>结果</th></tr>
+  <tr><td>接口回归</td><td>143 项通过 / 0 失败 / 1 项按需跳过（未设 CAMPUS_VM_HOST 时跳过与 Hive 的逐值比对）</td></tr>
+  <tr><td>租约并发</td><td>9 项通过（互斥、假租约、超时接管）</td></tr>
+  <tr><td>回流一致性</td><td>6 项通过（26 张回流表口径自洽）</td></tr>
+  <tr><td>数仓对账</td><td>70/70 可读，总计 514,907 行</td></tr>
+  <tr><td>性能</td><td>4 worker 100 并发 QPS 132，0 失败</td></tr>
+</table>
+
+<h2>7.2 验收标准</h2>
+<div class="meta-caption">表 7-2 验收项</div>
+<table>
+  <tr><th style="width:22%;">验收项</th><th>标准</th></tr>
+  <tr><td>启动</td><td>运行启动脚本后 <code>/health</code> 返回 ok，首页可见商品</td></tr>
+  <tr><td>登录</td><td>买家 / 管理员账号均可登录，冻结账号被拦截</td></tr>
+  <tr><td>交易</td><td>发布 → 审核 → 收藏留言 → 下单 → 聊天 → 成交流程贯通</td></tr>
+  <tr><td>数仓</td><td>五层 70 表可读，行数与基线一致</td></tr>
+  <tr><td>反哺</td><td>热榜 / 信任 / 大屏在回流后有数据</td></tr>
+</table>
+
+<h2>7.3 已知限制与后续演进</h2>
+<div class="meta-caption">表 7-3 已知限制</div>
+<table>
+  <tr><th style="width:28%;">限制</th><th>说明 / 演进</th></tr>
+  <tr><td>本机无 Hive 数据</td><td>热榜返回空榜、大屏返回 HTTP 503；需跑通 <code>bigdata</code> 全链路</td></tr>
+  <tr><td>Maxwell 增量合并</td><td>采集侧常驻，当日变更并进 DWD；实时性仍为 T+1</td></tr>
+  <tr><td>无强制线上退款</td><td>退款为独立记录，不计入成交；后续可完善退款流程</td></tr>
+  <tr><td>零构建前端</td><td>目前以本地 <code>&lt;script src="vendor/..."&gt;</code> 引入依赖；后续可按需引入工程化构建工具</td></tr>
+</table>
+
+<h1>附录 A 接口清单（17 模块 / 84 路由 + WebSocket）</h1>
+<div class="meta-caption">表 A-1 路由模块与接口数量</div>
+<table>
+  <tr><th style="width:22%;">模块</th><th style="width:12%;">数量</th><th>主要职责</th></tr>
+  <tr><td><code>auth</code></td><td>7</td><td>注册、登录、退出、身份查询、改资料、改口令</td></tr>
+  <tr><td><code>items</code></td><td>12</td><td>发布、编辑、上下架、详情、列表、审核、图片</td></tr>
+  <tr><td><code>orders</code></td><td>8</td><td>下单、支付、成交、取消、订单列表</td></tr>
+  <tr><td><code>admin</code></td><td>6</td><td>用户 / 商品管理、权限调整</td></tr>
+  <tr><td><code>chats</code></td><td>6</td><td>会话、消息</td></tr>
+  <tr><td><code>comments</code></td><td>6</td><td>留言与回复</td></tr>
+  <tr><td><code>announces</code></td><td>5</td><td>公告管理</td></tr>
+  <tr><td><code>favorites</code></td><td>5</td><td>收藏</td></tr>
+  <tr><td><code>meta</code></td><td>5</td><td>分类 / 字典等元数据</td></tr>
+  <tr><td><code>dw</code></td><td>5</td><td>数仓概览、质检、血缘、装载触发与状态</td></tr>
+  <tr><td><code>history</code></td><td>3</td><td>浏览历史</td></tr>
+  <tr><td><code>hive</code></td><td>2</td><td><code>/api/hive/overview</code>（流量 + 交易总览）、<code>/api/hive/tables</code>（回流表清单与行数）</td></tr>
+  <tr><td><code>hot</code></td><td>2</td><td><code>/api/hot/board</code>（热榜）、<code>/api/trust/sellers</code>（信任标识）</td></tr>
+  <tr><td><code>bootstrap</code></td><td>1</td><td>首页引导数据</td></tr>
+  <tr><td><code>ai</code></td><td>1</td><td>描述生成</td></tr>
+  <tr><td><code>stats</code></td><td>1</td><td><code>/api/stats/dashboard</code>（统计与大屏聚合）</td></tr>
+  <tr><td><code>track</code></td><td>1</td><td>埋点上报</td></tr>
+</table>
+<div class="tip"><strong>提示</strong>：另含 WebSocket 端点 <code>/api/ws</code> 用于聊天实时推送（未登录连接返回 4401 关闭）。路由数量为源码 <code>@router.*</code> 装饰器实测统计（共 84 个）。</div>
+
+<h1>附录 B 需求追踪矩阵（摘录）</h1>
+<div class="meta-caption">表 B-1 需求 — 接口 — 验证追踪（按域）</div>
+<table>
+  <tr><th style="width:34%;">需求域</th><th style="width:28%;">后端模块</th><th>验证项</th></tr>
+  <tr><td>用户与会话（FR-USER）</td><td><code>auth.py</code></td><td>登录 / 注册 / 冻结拦截回归</td></tr>
+  <tr><td>商品与审核（FR-ITEM / AUD）</td><td><code>items.py</code></td><td>发布 / 编辑 / 审核幂等回归</td></tr>
+  <tr><td>订单与交易（FR-ORD）</td><td><code>orders.py</code></td><td>状态机与租约并发回归</td></tr>
+  <tr><td>聊天（FR-CHT）</td><td><code>chats.py</code>、<code>/api/ws</code></td><td>实时推送与未登录拦截</td></tr>
+  <tr><td>统计与反哺（FR-STA / FEED）</td><td><code>stats.py</code>、<code>hot.py</code></td><td>热榜空榜 / 大屏 503 与口径对账</td></tr>
+  <tr><td>数仓（FR-DW）</td><td><code>bigdata/sql</code>、<code>etl</code></td><td>70 表行数与 26 回流一致性</td></tr>
+</table>
+
+</body>
+</html>

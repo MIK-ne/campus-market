@@ -1,0 +1,112 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "${mysqlUser}",
+            "password": "${mysqlPassword}",
+            "connection": [
+              {
+                "querySql": [
+                  "SELECT IFNULL(id,'\\\\N'),IFNULL(title,'\\\\N'),IFNULL(price,'\\\\N'),IFNULL(origin_price,'\\\\N'),IFNULL(category,'\\\\N'),IFNULL(condition_name,'\\\\N'),IFNULL(campus,'\\\\N'),IFNULL(seller_id,'\\\\N'),IFNULL(audit_status,'\\\\N'),IFNULL(shelf,'\\\\N'),IFNULL(trade_status,'\\\\N'),IFNULL(views,'\\\\N'),IFNULL(favorites,'\\\\N'),IFNULL(created_at,'\\\\N'),IFNULL(sold_at,'\\\\N') FROM t_shop_goods ORDER BY id"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://${mysqlHost}:3306/campus_market?useUnicode=true&characterEncoding=utf8"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop102:8020",
+            "hadoopConfig": {
+              "dfs.replication": "1"
+            },
+            "fileType": "text",
+            "path": "/campus/ods/goods/dt=${dt}",
+            "fileName": "goods.tsv",
+            "column": [
+              {
+                "name": "id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "title",
+                "type": "STRING"
+              },
+              {
+                "name": "price",
+                "type": "STRING"
+              },
+              {
+                "name": "origin_price",
+                "type": "STRING"
+              },
+              {
+                "name": "category",
+                "type": "STRING"
+              },
+              {
+                "name": "condition_name",
+                "type": "STRING"
+              },
+              {
+                "name": "campus",
+                "type": "STRING"
+              },
+              {
+                "name": "seller_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "audit_status",
+                "type": "STRING"
+              },
+              {
+                "name": "shelf",
+                "type": "STRING"
+              },
+              {
+                "name": "trade_status",
+                "type": "STRING"
+              },
+              {
+                "name": "views",
+                "type": "BIGINT"
+              },
+              {
+                "name": "favorites",
+                "type": "BIGINT"
+              },
+              {
+                "name": "created_at",
+                "type": "STRING"
+              },
+              {
+                "name": "sold_at",
+                "type": "STRING"
+              }
+            ],
+            "writeMode": "truncate",
+            "fieldDelimiter": "\t",
+            "compress": "",
+            "nullFormat": "\\N"
+          }
+        }
+      }
+    ]
+  }
+}

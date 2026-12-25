@@ -1,0 +1,84 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "${mysqlUser}",
+            "password": "${mysqlPassword}",
+            "connection": [
+              {
+                "querySql": [
+                  "SELECT IFNULL(id,'\\\\N'),IFNULL(goods_id,'\\\\N'),IFNULL(user_id,'\\\\N'),IFNULL(parent_id,'\\\\N'),REPLACE(REPLACE(IFNULL(content,''),'\\t',' '),'\\n',' '),IFNULL(mentions,'\\\\N'),IFNULL(created_at,'\\\\N'),IFNULL(edited_at,'\\\\N') FROM t_shop_comment ORDER BY id"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://${mysqlHost}:3306/campus_market?useUnicode=true&characterEncoding=utf8"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop102:8020",
+            "hadoopConfig": {
+              "dfs.replication": "1"
+            },
+            "fileType": "text",
+            "path": "/campus/ods/comment/dt=${dt}",
+            "fileName": "comment.tsv",
+            "column": [
+              {
+                "name": "id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "goods_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "user_id",
+                "type": "BIGINT"
+              },
+              {
+                "name": "parent_id",
+                "type": "STRING"
+              },
+              {
+                "name": "content",
+                "type": "STRING"
+              },
+              {
+                "name": "mentions",
+                "type": "STRING"
+              },
+              {
+                "name": "created_at",
+                "type": "STRING"
+              },
+              {
+                "name": "edited_at",
+                "type": "STRING"
+              }
+            ],
+            "writeMode": "truncate",
+            "fieldDelimiter": "\t",
+            "compress": "",
+            "nullFormat": "\\N"
+          }
+        }
+      }
+    ]
+  }
+}

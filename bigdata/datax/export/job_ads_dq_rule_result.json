@@ -1,0 +1,94 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "hdfs://hadoop102:8020/campus/ads/ads_dq_rule_result/*",
+            "defaultFS": "hdfs://hadoop102:8020",
+            "fileType": "TEXT",
+            "encoding": "UTF-8",
+            "fieldDelimiter": ",",
+            "compress": "gzip",
+            "column": [
+              {
+                "index": 0,
+                "type": "string"
+              },
+              {
+                "index": 1,
+                "type": "string"
+              },
+              {
+                "index": 2,
+                "type": "string"
+              },
+              {
+                "index": 3,
+                "type": "string"
+              },
+              {
+                "index": 4,
+                "type": "string"
+              },
+              {
+                "index": 5,
+                "type": "string"
+              },
+              {
+                "index": 6,
+                "type": "string"
+              },
+              {
+                "index": 7,
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "mysqlwriter",
+          "parameter": {
+            "username": "${dw_user}",
+            "password": "${dw_password}",
+            "writeMode": "replace",
+            "column": [
+              "rule_id",
+              "rule_name",
+              "layer",
+              "table_name",
+              "total_cnt",
+              "fail_cnt",
+              "status",
+              "dt"
+            ],
+            "connection": [
+              {
+                "jdbcUrl": "jdbc:mysql://${dw_host}:${dw_port}/campus_market_dw?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true",
+                "table": [
+                  "ads_dq_rule_result"
+                ]
+              }
+            ],
+            "preSql": [
+              "truncate table ads_dq_rule_result"
+            ],
+            "postSql": [
+              "update ads_dq_rule_result set synced_at=now() where synced_at is null"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
